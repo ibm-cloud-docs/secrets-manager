@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-11-05"
+lastupdated: "2026-11-08"
 
 keywords: release notes for Secrets Manager, what's new, enhancements, fixes, improvements, Secrets Manager
 
@@ -78,7 +78,7 @@ Configuring the database credentials engine with {{site.data.keyword.cloud_notm}
 :   Learn how to configure the Databases secrets engine in your Vault Dedicated instance to generate dynamic credentials for {{site.data.keyword.cloud_notm}} Databases. You can create a destination, enable the database credentials engine, configure a database connection, define a role, and generate short-lived credentials. Two tutorials are available:
 
    - For Gen 2 instances of PostgreSQL, MongoDB, MySQL, Redis, and Elasticsearch, see [Configuring the database credentials engine with {{site.data.keyword.cloud_notm}} Databases Gen2](/docs/secrets-manager?topic=secrets-manager-tutorial-db-credentials-engine-icd-gen2).
-   - For Gen 1 instances of PostgreSQL, MongoDB, MySQL, and Elasticsearch, see [Configuring the database credentials engine with {{site.data.keyword.cloud_notm}} Databases Gen 1](/docs/secrets-manager?topic=secrets-manager-tutorial-db-credentials-engine-icd-gen1).
+   - For Gen 1 instances of PostgreSQL, MongoDB, MySQL, and Elasticsearch, see [Configuring the database credentials engine with {{site.data.keyword.cloud_notm}} Databases Gen 1](/docs/secrets-manager?topic=secrets-manager-tutorial-db-credentials-engine-icd-gen1). 
 
 ## 05 October 2026
 {: #secrets-manager-oct526}

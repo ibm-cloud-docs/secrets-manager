@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-10-05"
+lastupdated: "2026-11-08"
 
 keywords: Secrets Manager availability, regions, Secrets Manager endpoints, endpoint access
 
@@ -256,21 +256,15 @@ When you update the public endpoint configuration of your instance, keep in mind
 
 Review the following limitations before managing public endpoint access for your instance.
 
-### Private Certificate Engine: AIA URLs in issued certificates
-{: #limitation-aia-urls}
+### Private Certificate Engine: CRL distribution points in issued certificates
+{: #limitation-crl-urls}
 
-When you configure the Private Certificate Engine, {{site.data.keyword.secrets-manager_short}} embeds Authority Information Access (AIA) URLs directly into every leaf certificate it issues. These URLs point to the locations where clients can download the CA chain and Certificate Revocation Lists (CRLs) to validate and check the revocation status of certificates.
+When the Private Certificates Engine issues certificates, it embeds certificate revocation list (CRL) distribution point URLs directly into each certificate. These URLs are determined by the instance endpoint at the time that the certificate authority is configured, and they cannot be changed.
 
-If your instance was originally provisioned with the public endpoint enabled, the AIA URLs embedded in already-issued certificates reference the public endpoint. If you later disable the public endpoint, those URLs become unreachable, which can cause:
+If your instance was originally configured with the public endpoint enabled, certificates issued by that certificate authority contain CRL URLs that reference the public endpoint. If you later disable the public endpoint, those CRL URLs become unreachable, which might cause revocation checks to fail for clients that strictly enforce CRL validation.
 
-- Certificate path validation failures in clients that strictly follow AIA extensions.
-- CRL and OCSP check to fail, which might result in revocation-checking errors, depending on the client's policy (fail-open versus fail-closed).
-
-To avoid these issues, follow these recommendations:
-
-- If you plan to disable the public endpoint, configure the Private Certificate Engine with AIA URLs that reference the private endpoint before issuing any certificates.
-- Certificates issued before the AIA configuration is updated to use the private endpoint URL must be reissued.
-- Clients that do not strictly enforce CRL or OCSP validation are not affected.
+If you plan to disable the public endpoint, reconfigure or recreate the certificate authority after you disable the public endpoint, and then reissue any certificates that were signed by the previous certificate authority. Clients that do not enforce CRL validation are not affected.
+{: tip}
 
 ### Event notification URL fields
 {: #limitation-event-notifications}
