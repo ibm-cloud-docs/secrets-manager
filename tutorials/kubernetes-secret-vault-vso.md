@@ -3,7 +3,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-09-07"
+lastupdated: "2026-11-10"
 
 keywords: tutorial, Vault as a Service, Kubernetes secrets, Vault Secrets Operator, VSO
 
@@ -61,15 +61,16 @@ completion-time: 45m
 {:release-note: data-hd-content-type='release-note'}
 
 
-# Secure secrets for apps with Vault Dedicated and Vault Secrets Operator
+# Syncing Vault secrets to Kubernetes with Vault Secrets Operator
 {: #tutorial-vault-kubernetes-secrets-vso}
 {: toc-content-type="tutorial"}
 {: toc-services="vault,containers"}
 {: toc-completion-time="45m"}
 
-In this tutorial, you learn how to use IBM Cloud Vault Enterprise to manage secrets for applications that run in your {{site.data.keyword.containerfull_notm}} cluster by using the [Vault Secrets Operator](https://developer.hashicorp.com/vault/docs/deploy/kubernetes/vso){: external}, HashiCorp's official Kubernetes operator. 
-
+In this tutorial, you sync secrets from Vault Dedicated to your Kubernetes cluster with Vault Secrets Operator so apps can use them as Kubernetes secrets.
 {: shortdesc}
+
+Vault Secrets Operator is HashiCorp's official Kubernetes operator. For more information, see [Vault Secrets Operator](https://developer.hashicorp.com/vault/docs/deploy/kubernetes/vso){: external}.
 
 You're a developer in an organization using {{site.data.keyword.containershort}} to deploy containerized apps on {{site.data.keyword.cloud_notm}}. Your team uses HashiCorp Vault for secrets management, and you want a native Vault integration for your Kubernetes workloads. The Vault Secrets Operator (VSO) provides deep integration with Vault, supporting advanced features like dynamic secrets, secret rotation, and Vault-native authentication methods.
 
@@ -178,12 +179,12 @@ Configure your Vault Dedicated instance with secrets and AppRole authentication 
     curl -k -X POST \
       -H "X-Vault-Token: $VAULT_TOKEN" \
       -H "X-Vault-Namespace: $VAULT_DEDICATED_NAMESPACE" \
-      -d '{"data":{"username":"vso-user","password":"vso-secure-pass-123"}}' \
+      -d '{"data":{"username":"vso-user","password":"<your-password>"}}' \
       $VAULT_DEDICATED_ADDR/v1/kv/data/example_username_password
     ```
     {: pre}
 
-    Note that Vault Dedicated uses `kv/` as the mount path for the KV secrets engine.
+    Replace `<your-password>` with a password of your choice. Note that Vault Dedicated uses `kv/` as the mount path for the KV secrets engine.
 
 3. Enable AppRole authentication for VSO.
 
@@ -434,7 +435,7 @@ Create a VaultStaticSecret resource to sync secrets from Vault Dedicated to Kube
 
     ```json
     {
-        "password": "vso-secure-pass-123",
+        "password": "<your-password>",
         "username": "vso-user"
     }
     ```
@@ -487,7 +488,7 @@ Deploy an application that uses the synced secrets from Vault Dedicated.
 
     ```plaintext
     Username: vso-user
-    Password: vso-secure-pass-123
+    Password: <your-password>
     ```
     {: screen}
 

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-10-30"
+lastupdated: "2026-11-10"
 
 keywords: provsion Secrets Manager, create Secrets Manager instance, dedicated instance, trial plan
 
@@ -56,10 +56,10 @@ subcollection: secrets-manager
 {:release-note: data-hd-content-type='release-note'}
 {{site.data.keyword.attribute-definition-list}}
 
-# Creating a {{site.data.keyword.secrets-manager_short}} service instance
+# Creating a {{site.data.keyword.secrets-manager_short}} service instance on {{site.data.keyword.cloud_notm}}
 {: #create-instance}
 
-Get started with {{site.data.keyword.secrets-manager_full}} by creating a service instance in {{site.data.keyword.cloud_notm}} console, {{site.data.keyword.cloud_notm}} CLI, or API.
+Create a {{site.data.keyword.secrets-manager_full}} service instance in the {{site.data.keyword.cloud_notm}} console, CLI, API, or Terraform so you can store and manage secrets with the Trial, Standard, or Vault Dedicated plan.
 {: shortdesc}
 
 ## Choosing a plan

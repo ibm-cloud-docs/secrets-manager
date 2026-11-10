@@ -2,7 +2,7 @@
 
 copyright:
   years: 2021, 2026
-lastupdated: "2026-08-28"
+lastupdated: "2026-11-10"
 
 keywords:
 
@@ -14,15 +14,17 @@ subcollection: secrets-manager
 
 
 
-# Understanding data portability by using the Trial and Standard plans
+# Exporting data for portability with Trial and Standard plans
 {: #data-portability}
 
 
 
 
 
-[Data Portability](#x2113280){: term} involves a set of tools, and procedures that enable customers to export the digital artifacts that would be needed to implement similar workload and data processing on different service providers or on-prem software. It includes procedures for copying and storing the service customer's content, including the related configuration used by the service to store and process the data, on customer's own location.
+Export secrets, secret groups, and configurations from the Trial and Standard plans in {{site.data.keyword.secrets-manager_full}} to your own location, so you can move your data to another provider.
 {: shortdesc}
+
+[Data Portability](#x2113280){: term} s a set of tools and procedures that you use to export the digital artifacts that you need to implement a similar workload and data processing on a different service provider or on-premises software. It includes procedures for copying and storing your content, along with the related configuration that the service uses to store and process the data, in your own location.
 
 ## Responsibilities
 {: #data-portability-responsibilities}

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-11-08"
+lastupdated: "2026-11-10"
 
 keywords: Secrets Manager availability, regions, Secrets Manager endpoints, endpoint access
 
@@ -105,7 +105,7 @@ ibmcloud resource service-instance-update <INSTANCE_NAME_OR_ID> \
 ```
 {: pre}
 
-You can update both the pricing plan and endpoint access in a single CLI command by passing the `-p` or `--plan-id` option alongside `--service-endpoints`. For more information on plan options, see [Secrets Manager plans and features](/docs/secrets-manager?topic=secrets-manager-feature-overview).
+You can update both the pricing plan and endpoint access in a single CLI command by passing the `-p` or `--plan-id` option alongside `--service-endpoints`. For more information on plan options, see [Comparing {{site.data.keyword.secrets-manager_short}} plans and features](/docs/secrets-manager?topic=secrets-manager-feature-overview).
 {: tip}
 
 The update is asynchronous. To check the status of the operation, run:

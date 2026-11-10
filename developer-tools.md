@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-08-31"
+lastupdated: "2026-11-10"
 
 keywords: Secrets Manager developer tools, integrate with application, API, SDK, CLI
 
@@ -55,10 +55,10 @@ subcollection: secrets-manager
 {:unity: .ph data-hd-programlang='unity'}
 {:release-note: data-hd-content-type='release-note'}
 
-# Integrating {{site.data.keyword.secrets-manager_short}} with your apps by using the Trial and Standard plans
+# Integrating {{site.data.keyword.secrets-manager_short}} with apps: Trial and Standard plans
 {: #integrate-with-apps-trial-standard}
 
-Ready to integrate {{site.data.keyword.secrets-manager_full}} into your existing apps or services? Take advantage of our supported developer tools.
+Integrate {{site.data.keyword.secrets-manager_full}} Trial and Standard plans with your apps by using SDKs, the CLI plug-in, or the API, so you can manage secrets programmatically.
 {: shortdesc}
 
 ## Supported developer tools

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-11-04"
+lastupdated: "2026-11-10"
 
 keywords: Secrets Manager developer tools, integrate with application, API, SDK, CLI, Vault Dedicated
 
@@ -55,10 +55,10 @@ subcollection: secrets-manager
 {:unity: .ph data-hd-programlang='unity'}
 {:release-note: data-hd-content-type='release-note'}
 
-# Integrating {{site.data.keyword.secrets-manager_short}} with your apps by using the Vault Dedicated plan
+# Integrating {{site.data.keyword.secrets-manager_short}} with apps: Vault Dedicated plan
 {: #integrate-with-apps-vault-dedicated}
 
-Ready to integrate {{site.data.keyword.secrets-manager_full}} Vault Dedicated into your existing apps or services? Take advantage of our supported developer tools.
+Integrate {{site.data.keyword.secrets-manager_full}} Vault Dedicated with your apps by using instance management SDKs, the CLI plug-in, the API, or Vault Agent, so you can manage secrets programmatically.
 {: shortdesc}
 
 ## Supported developer tools

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-11-05"
+lastupdated: "2026-11-10"
 
 keywords: known issues for {{site.data.keyword.secrets-manager_short}}, known limitations for {{site.data.keyword.secrets-manager_short}}, vault dedicated plan
 
@@ -55,10 +55,10 @@ subcollection: secrets-manager
 {:unity: .ph data-hd-programlang='unity'}
 {:release-note: data-hd-content-type='release-note'}
 
-# Known issues and limits for Vault Dedicated plan
+# Known issues and limits for the Vault Dedicated plan
 {: #known-issues-and-limits-vault-dedicated}
 
-{{site.data.keyword.secrets-manager_full}} includes the following known issues and limits that might impact your experience.
+Review known issues, workarounds, and service limits for the Vault Dedicated plan in {{site.data.keyword.secrets-manager_full}} so you can plan your workloads.
 {: shortdesc}
 
 ## Known issues

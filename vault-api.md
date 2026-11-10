@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-09-01"
+lastupdated: "2026-11-10"
 
 keywords: Secrets Manager Vault, Vault APIs, HashiCorp, Vault, Vault wrapper, use Vault with Secrets Manager
 
@@ -55,10 +55,10 @@ subcollection: secrets-manager
 {:unity: .ph data-hd-programlang='unity'}
 {:release-note: data-hd-content-type='release-note'}
 
-# Vault API
+# Using the Vault HTTP API with {{site.data.keyword.secrets-manager_short}}
 {: #vault-api}
 
-If you're already using the HashiCorp Vault HTTP API, you can use its API format and guidelines to interact with {{site.data.keyword.secrets-manager_full}}.
+Use the HashiCorp Vault HTTP API to log in and manage secrets in {{site.data.keyword.secrets-manager_full}}, so you can reuse your existing Vault API format and guidelines.
 {: shortdesc}
 
 To use the standard REST API for {{site.data.keyword.secrets-manager_short}}, check out the [{{site.data.keyword.secrets-manager_short}} API reference](/apidocs/secrets-manager/secrets-manager-v2){: external}.
@@ -144,7 +144,7 @@ curl -X PUT "https://{instance_id}.{region}.secrets-manager.appdomain.cloud/v1/a
     "wrap_info": null,
     "warnings": null,
     "auth": {
-        "client_token": "s.w6vmYTRuEJdzEvVFVYjIEAYG",
+        "client_token": "<client-token>",
         "accessor": "5m6VpELSK42N3sq0yTEuVhn5",
         "policies": [
             "default",

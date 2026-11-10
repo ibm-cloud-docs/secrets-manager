@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-10-30"
+lastupdated: "2026-11-10"
 
 keywords: faqs, Frequently Asked Questions, Trial plan, Standard plan, secret group, IAM credentials, rotate secret, auto-rotation, secret expires, secret locks, upgrade, instance limit, pricing
 
@@ -59,10 +59,10 @@ content-type: faq
 {:release-note: data-hd-content-type='release-note'}
 {{site.data.keyword.attribute-definition-list}}
 
-# FAQ for the Trial and Standard plans
+# FAQ for {{site.data.keyword.secrets-manager_short}} Trial and Standard plans
 {: #faqs-trial-standard}
 
-Frequently asked questions for the Trial and Standard plans of {{site.data.keyword.secrets-manager_full}}. To find all FAQs for {{site.data.keyword.cloud_notm}}, see the [FAQ library](/docs/faqs).
+FAQ for {{site.data.keyword.secrets-manager_full}} Trial and Standard plans might include questions on secret groups, IAM credentials, secret rotation and expiration, plan upgrades, instance limits, and billing. To find all FAQs for {{site.data.keyword.cloud_notm}}, see the [FAQ library](/docs/faqs).
 {: shortdesc}
 
 ## What is a secret group?
