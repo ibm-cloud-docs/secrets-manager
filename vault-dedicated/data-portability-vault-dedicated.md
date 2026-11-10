@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-09-01"
+lastupdated: "2026-11-10"
 
 keywords: data portability, Vault Dedicated, export secrets, import secrets, Vault CLI, kv commands, snapshots
 
@@ -12,11 +12,13 @@ subcollection: secrets-manager
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Understanding data portability by using the Vault Dedicated plan
+# Exporting data for portability with Vault Dedicated plan
 {: #data-portability-vault-dedicated}
 
-[Data Portability](#x2113280){: term} involves a set of tools and procedures that enable customers to export the digital artifacts that are needed to implement similar workload and data processing on different service providers or on-premises software. It includes procedures for copying and storing the service customer's content, including the related configuration used by the service to store and process the data, on the customer's own location.
+Export secrets and configuration from the Vault Dedicated plan in {{site.data.keyword.secrets-manager_full}} to your own location, so you can move your data to another provider or on-premises software.
 {: shortdesc}
+
+[Data Portability](#x2113280){: term} is a set of tools and procedures that you use to export the digital artifacts that you need to implement a similar workload and data processing on a different service provider or on-premises software. It includes procedures for copying and storing your content, along with the related configuration that the service uses to store and process the data, in your own location.
 
 ## Responsibilities
 {: #data-portability-responsibilities-vault-dedicated}

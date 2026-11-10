@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-10-30"
+lastupdated: "2026-11-10"
 
 keywords: faqs, Frequently Asked Questions, question, Secrets Manager, what is a secret, what is an arbitrary secret, what is an IAM credential, arbitrary secret, IAM credential, what happens when secret expires
 
@@ -58,10 +58,10 @@ content-type: faq
 {:unity: .ph data-hd-programlang='unity'}
 {:release-note: data-hd-content-type='release-note'}
 
-# FAQ for {{site.data.keyword.secrets-manager_short}}
+# FAQ for {{site.data.keyword.cloud}} {{site.data.keyword.secrets-manager_short}}
 {: #faqs}
 
-Frequently asked questions for {{site.data.keyword.secrets-manager_full}} might include questions about secrets or credentials. To find all FAQs for {{site.data.keyword.cloud_notm}}, see the [FAQ library](/docs/faqs).
+FAQ for {{site.data.keyword.secrets-manager_full}} might include questions on secrets, Reader and SecretsReader roles, deployable architecture, differences from {{site.data.keyword.keymanagementserviceshort}}, and compliance certifications. To find all FAQs for {{site.data.keyword.cloud_notm}}, see the [FAQ library](/docs/faqs).
 {: shortdesc}
 
 ## What is a secret?
@@ -96,6 +96,6 @@ There are a few key differences between using {{site.data.keyword.keymanagements
 
 To view a complete list of certifications for {{site.data.keyword.secrets-manager_short}}, see section 5.4 of the [{{site.data.keyword.secrets-manager_short}} software product compatibility report](https://www.ibm.com/software/reports/compatibility/clarity-reports/report/html/softwareReqsForProduct?deliverableId=FDDE7600BDD511EA92B4FC8223E18670){: external}.
 
-For more information on Trial and Standard FAQs, see [FAQ for the Trial and Standard plans](/docs/secrets-manager?topic=secrets-manager-faqs-trial-standard).
+For more information on Trial and Standard FAQs, see [FAQ for {{site.data.keyword.secrets-manager_short}} Trial and Standard plans](/docs/secrets-manager?topic=secrets-manager-faqs-trial-standard).
 
 For more information on Vault Dedicated FAQs, see [FAQ for the Vault Dedicated plan](/docs/secrets-manager?topic=secrets-manager-faqs-vault-dedicated).

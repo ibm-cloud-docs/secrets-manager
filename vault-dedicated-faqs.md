@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-11-05"
+lastupdated: "2026-11-10"
 
 keywords: faqs, Frequently Asked Questions, Vault Dedicated, admin token, secrets engine, destination, billing, resource unit, authentication method, namespace
 
@@ -73,7 +73,7 @@ The Vault Dedicatedplan provides a single-tenant HashiCorp Vault Enterprise clus
 
 The [Trial and Standard]{: tag-blue} plans are managed multi-tenant offerings where {{site.data.keyword.cloud_notm}} abstracts secrets management into a simplified API. The Vault Dedicated plan requires you to configure and manage your own Vault namespaces, secrets engines, authentication methods, and policies.
 
-For a full feature comparison, see [Secrets Manager plans and features](/docs/secrets-manager?topic=secrets-manager-feature-overview).
+For a full feature comparison, see [Comparing {{site.data.keyword.secrets-manager_short}} plans and features](/docs/secrets-manager?topic=secrets-manager-feature-overview).
 
 ## What is an admin token and when should I use it?
 {: #faq-vd-admin-token}
@@ -170,7 +170,7 @@ If you delete the target {{site.data.keyword.cloud_notm}} Databases instance wit
 
 No. The {{site.data.keyword.secrets-manager_short}} Vault Dedicated plan does not support cross-region failover or replication-based recovery. If more than one availability zone becomes unavailable, the region is considered to be in a disaster state. Design your workloads with this in mind.
 
-Automated data replication and snapshots across instances are also not supported. To keep a copy of your data elsewhere, you must export and import your secrets and configuration by using HashiCorp Vault's native tools. For more information, see [Understanding data portability by using the Vault Dedicated plan](/docs/secrets-manager?topic=secrets-manager-data-portability-vault-dedicated) and [Known issues and limits for the Vault Dedicated plan](/docs/secrets-manager?topic=secrets-manager-known-issues-and-limits-vault-dedicated).
+Automated data replication and snapshots across instances are also not supported. To keep a copy of your data elsewhere, you must export and import your secrets and configuration by using HashiCorp Vault's native tools. For more information, see [Exporting data for portability with Vault Dedicated plan](/docs/secrets-manager?topic=secrets-manager-data-portability-vault-dedicated) and [Known issues and limits for the Vault Dedicated plan](/docs/secrets-manager?topic=secrets-manager-known-issues-and-limits-vault-dedicated).
 
 ## Why is my destination stuck in the provisioning state?
 {: #faq-vd-destination-provisioning}
@@ -196,4 +196,4 @@ Vault Dedicated uses the native HashiCorp Vault API and CLI, plus the {{site.dat
 
 For more information on Secrets Manager FAQs, see [FAQ for {{site.data.keyword.secrets-manager_short}}](/docs/secrets-manager?topic=secrets-manager-faqs).
 
-For more information on Trial and Standard FAQs, see [FAQ for the Trial and Standard plans](/docs/secrets-manager?topic=secrets-manager-faqs-trial-standard).
+For more information on Trial and Standard FAQs, see [FAQ for {{site.data.keyword.secrets-manager_short}} Trial and Standard plans](/docs/secrets-manager?topic=secrets-manager-faqs-trial-standard).

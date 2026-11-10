@@ -3,7 +3,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-09-01"
+lastupdated: "2026-11-10"
 
 keywords: tutorial, Vault as a Service, Kubernetes secrets, External Secrets Operator
 
@@ -61,15 +61,16 @@ completion-time: 45m
 {:release-note: data-hd-content-type='release-note'}
 
 
-# Secure secrets for apps with Vault Dedicated and External Secrets Operator
+# Syncing Vault secrets to Kubernetes with External Secrets Operator
 {: #tutorial-vault-kubernetes-secrets-eso}
 {: toc-content-type="tutorial"}
 {: toc-services="vault,containers"}
 {: toc-completion-time="45m"}
 
-In this tutorial, you learn how to use IBM Cloud Vault Enterprise to manage secrets for applications that run in your {{site.data.keyword.containerfull_notm}} cluster by using the [External Secrets Operator](https://external-secrets.io/latest/){: external} open-source tool.
-
+In this tutorial, you sync secrets from Vault Dedicated to your Kubernetes cluster with External Secrets Operator so apps can use them as Kubernetes secrets.
 {: shortdesc}
+
+External Secrets Operator is an open-source tool. For more information, see [External Secrets Operator](https://external-secrets.io/latest/){: external}.
 
 You're a developer in an organization, and your team is using {{site.data.keyword.containershort}} to deploy containerized apps and services on {{site.data.keyword.cloud_notm}}. You want to store your application secrets in Vault Dedicated, IBM Cloud's managed HashiCorp Vault service, where you can encrypt them at rest, manage their lifecycle, and easily rotate them.
 

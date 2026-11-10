@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-10-30"
+lastupdated: "2026-11-10"
 
 keywords: feature overview, trial plan, standard plan, vault dedicated plan
 
@@ -56,10 +56,10 @@ subcollection: secrets-manager
 {:release-note: data-hd-content-type='release-note'}
 {{site.data.keyword.attribute-definition-list}}
 
-# Secrets Manager plans and features
+# Comparing {{site.data.keyword.secrets-manager_short}} plans and features
 {: #feature-overview}
 
-{{site.data.keyword.secrets-manager_full}} offers three distinct plans to meet different organizational needs: `Trial`, `Standard`, and `Vault Dedicated`. Each plan provides secure secrets management capabilities with varying features and operational characteristics.
+Compare the Trial, Standard, and Vault Dedicated plans in {{site.data.keyword.secrets-manager_full}} to choose the plan that fits your secrets management needs.
 {: shortdesc}
 
 ## Trial and Standard plans
