@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-05-11"
+lastupdated: "2026-11-23"
 
 keywords: secrets engines, engine configurations, IAM credentials engine, public certificates engine
 
@@ -98,4 +98,4 @@ Check out the following image to see how a configuration is structured.
 ## How do I get started?
 {: #secrets-engines-get-started}
 
-To get started with secrets, you can go to the **Secrets engines** page of the {{site.data.keyword.secrets-manager_short}} UI, or check out the [API reference](/apidocs/secrets-manager/secrets-manager-v2) to learn more about managing secret types programmatically.
+To get started with secrets, you can go to the **Secrets engines** page of the {{site.data.keyword.secrets-manager_short}} UI, or check out the [API reference](/docs/apis/secrets-manager/secrets-manager-v2) to learn more about managing secret types programmatically.

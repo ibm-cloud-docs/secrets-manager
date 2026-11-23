@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-09-01"
+lastupdated: "2026-11-23"
 
 keywords: secrets, secret types, supported secrets, static secrets, dynamic secrets,
 
@@ -256,4 +256,4 @@ Secrets, in their lifetime, transition through several states that are a functio
 ## Next steps
 {: #what-is-secret-get-started}
 
-To get started with secrets, you can go to the **Secrets** page of the {{site.data.keyword.secrets-manager_short}} UI, or check out the [API reference](/apidocs/secrets-manager/secrets-manager-v2) to learn more about creating secrets programmatically.
+To get started with secrets, you can go to the **Secrets** page of the {{site.data.keyword.secrets-manager_short}} UI, or check out the [API reference](/docs/apis/secrets-manager/secrets-manager-v2) to learn more about creating secrets programmatically.

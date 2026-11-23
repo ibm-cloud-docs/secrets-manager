@@ -45,7 +45,7 @@
     }
   ],
   "section_devtools": {
-    "api": "/apidocs/secrets-manager/secrets-manager-v2",
+    "api": "/docs/apis/secrets-manager/secrets-manager-v2",
     "cli": "/docs/secrets-manager?topic=secrets-manager-secrets-manager-cli",
     "terraform": "https://registry.terraform.io/providers/IBM-Cloud/ibm/latest/docs/data-sources/sm_secrets"
   },

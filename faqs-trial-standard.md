@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-11-10"
+lastupdated: "2026-11-23"
 
 keywords: faqs, Frequently Asked Questions, Trial plan, Standard plan, secret group, IAM credentials, rotate secret, auto-rotation, secret expires, secret locks, upgrade, instance limit, pricing
 
@@ -115,7 +115,7 @@ With {{site.data.keyword.secrets-manager_short}}, you can centrally manage secre
 {: #faq-vault-secrets-manager}
 {: faq}
 
-Yes. To use {{site.data.keyword.secrets-manager_short}}, you don't need to install Vault or the {{site.data.keyword.cloud_notm}} plug-ins for Vault. You can try {{site.data.keyword.secrets-manager_short}} for free, without needing an extensive background on how to use Vault. To get started, [choose the type of secret](/docs/secrets-manager?topic=secrets-manager-what-is-secret) that you want to create. Then, you can integrate with the standard [Secrets Manager APIs](/apidocs/secrets-manager/secrets-manager-v2){: external} so that you can access the secret programmatically.
+Yes. To use {{site.data.keyword.secrets-manager_short}}, you don't need to install Vault or the {{site.data.keyword.cloud_notm}} plug-ins for Vault. You can try {{site.data.keyword.secrets-manager_short}} for free, without needing an extensive background on how to use Vault. To get started, [choose the type of secret](/docs/secrets-manager?topic=secrets-manager-what-is-secret) that you want to create. Then, you can integrate with the standard [Secrets Manager APIs](/docs/apis/secrets-manager/secrets-manager-v2){: external} so that you can access the secret programmatically.
 
 ## What happens when my Trial plan expires?
 {: #faq-trial-expires}

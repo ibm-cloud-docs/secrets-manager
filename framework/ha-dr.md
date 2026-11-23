@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-10-05"
+lastupdated: "2026-11-23"
 
 keywords: HA, DR, high availability, disaster recovery, disaster recovery plan, disaster event, recovery time objective, recovery point objective, secrets manager
 
@@ -135,7 +135,7 @@ The repository that contains the source of truth should have point-in-time recov
 
 To manually back up your secrets across regions, you must first have an instance of {{site.data.keyword.secrets-manager_short}} in another region. Then, use the following steps to ensure cross-region availability.
 
-List and download secrets from your instance by using the [{{site.data.keyword.secrets-manager_short}} API](/apidocs/secrets-manager/secrets-manager-v2) or CLI.
+List and download secrets from your instance by using the [{{site.data.keyword.secrets-manager_short}} API](/docs/apis/secrets-manager/secrets-manager-v2) or CLI.
 
 If you have existing configurations on secrets engines in your instance, you can also retrieve the information programmatically so that it can be re-created in a new instance. For more information, see the [Get the configuration of a secret type API](/apidocs/secrets-manager/secrets-manager-v2#get-configuration).
 

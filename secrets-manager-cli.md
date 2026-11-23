@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-10-29"
+lastupdated: "2026-11-23"
 
 subcollection: secrets-manager
 
@@ -108,31 +108,18 @@ To target the {{site.data.keyword.secrets-manager_short}} instance, use one of t
 Replace `{instance_ID}` and `{region}` with the values that apply to your {{site.data.keyword.secrets-manager_short}} service instance. To find the endpoint URL that is specific to your instance, you can copy it from the **Endpoints** page in the {{site.data.keyword.secrets-manager_short}} UI. For more information, see [Viewing your endpoint URLs](/docs/secrets-manager?topic=secrets-manager-endpoints#view-endpoint-urls)
 
 
-## Globals
-{: #secrets-manager-globals}
+## Global options
+{: #secrets-manager-global-options}
 
-### Commands
-{: #secrets-manager-commands}
-
-#### `ibmcloud secrets-manager docs`
-{: #secrets-manager-cli-docs-command}
-
-Opens the plug-in documentation in the web browser.
+The following options are available for all `ibmcloud secrets-manager` commands. The commands are formatted similar to the following example.
 
 ```sh
-ibmcloud secrets-manager docs
-```
-
-##### Example
-{: #secrets-manager-docs-examples}
-
-```sh
-ibmcloud secrets-manager docs
+ibmcloud secrets-manager <command> --<option>
 ```
 {: pre}
 
-### Options
-{: #secrets-manager-global-options}
+`-h`, `--help`
+:   Displays help information for a specific command.
 
 `--instance-id` (string)
 :   The Secrets Manager Instance ID assigned by the service provider.
@@ -141,7 +128,7 @@ ibmcloud secrets-manager docs
 :   The region where you provisioned your Secrets Manager instance. Available values: `us-south`, `us-east`, `au-syd`, `jp-osa`, `jp-tok`, `eu-de`, `eu-gb`, `eu-es`, `ca-tor`, `ca-mon`, `br-sao`, `in-che`, `in-mum`.
 
 `--output` (string)
-:   Choose an output format - can be 'json', 'yaml', or 'table'. Defaults to 'table'.
+:   Choose an output format - can be 'json', 'yaml', 'tui', or 'table'. Defaults to 'table'.
 
 `-j`, `--jmes-query` (string)
 :   Provide a JMESPath query to customize output.
@@ -152,10 +139,7 @@ ibmcloud secrets-manager docs
 `-q`, `--quiet`
 :   Suppresses verbose messages.
 
-`-v`, `--version`
-:   Prints the plug-in version.
-
-#### Example
+### Example
 {: #secrets-manager-global-options-example}
 
 ```sh
@@ -171,6 +155,39 @@ ibmcloud secrets-manager \
 
 This example only demonstrates the global options available to all sub-commands and is not a valid command itself.
 {: note}
+
+## `ibmcloud secrets-manager --version`
+{: #secrets-manager-cli-version-command}
+
+Displays the version of the installed {{site.data.keyword.secrets-manager_short}} CLI plug-in. You can also use the `-v` option.
+
+```sh
+ibmcloud secrets-manager --version
+```
+{: pre}
+
+## `ibmcloud secrets-manager help`
+{: #secrets-manager-cli-help-command}
+
+Displays the list of commands for the {{site.data.keyword.secrets-manager_short}} CLI plug-in, or displays help information for a specific command.
+
+```sh
+ibmcloud secrets-manager help [COMMAND]
+```
+{: pre}
+
+`COMMAND`
+:   The name of the command to display help for. If not specified, the list of all {{site.data.keyword.secrets-manager_short}} commands is displayed.
+
+## `ibmcloud secrets-manager docs`
+{: #secrets-manager-cli-docs-command}
+
+Opens the plug-in documentation in the web browser.
+
+```sh
+ibmcloud secrets-manager docs
+```
+{: pre}
 
 ## Config
 {: #secrets-manager-cli-config-command}
@@ -3381,7 +3398,7 @@ Enable lifecycle notifications for your instance by connecting to Event Notifica
 ### `ibmcloud secrets-manager notifications-registration-create`
 {: #secrets-manager-cli-notifications-registration-create-command}
 
-Create a registration between a Secrets Manager instance and [Event Notifications](https://cloud.ibm.com/apidocs/event-notifications).
+Create a registration between a Secrets Manager instance and [Event Notifications](/docs/apis/event-notifications).
 
 A successful request adds Secrets Manager as a source that you can reference from your Event Notifications instance. For more information about enabling notifications for Secrets Manager, check out the [docs](/docs/secrets-manager?topic=secrets-manager-event-notifications).
 
@@ -3484,7 +3501,7 @@ ibmcloud secrets-manager notifications-registration-delete
 ### `ibmcloud secrets-manager notifications-registration-test`
 {: #secrets-manager-cli-notifications-registration-test-command}
 
-Send a test event from a Secrets Manager instance to a configured [Event Notifications](https://cloud.ibm.com/apidocs/event-notifications) instance.
+Send a test event from a Secrets Manager instance to a configured [Event Notifications](/docs/apis/event-notifications) instance.
 
 A successful request sends a test event to the Event Notifications instance. For more information about enabling notifications for Secrets Manager, check out the [docs](/docs/secrets-manager?topic=secrets-manager-event-notifications).
 
@@ -3529,7 +3546,7 @@ The following example shows the format of the ConfigurationPrototype object.
 {
   "config_type" : "public_cert_configuration_dns_cloud_internet_services",
   "name" : "example-cloud-internet-services-config",
-  "cloud_internet_services_apikey" : "5ipu_ykv0PMp2MhxQnDMn7VzrkSlBwi3BOI8uthi_EXZ",
+  "cloud_internet_services_apikey" : "<cis_api_key>",
   "cloud_internet_services_crn" : "crn:v1:bluemix:public:internet-svcs:global:a/128e84fcca45c1224aae525d31ef2b52:009a0357-1460-42b4-b903-10580aba7dd8::"
 }
 ```

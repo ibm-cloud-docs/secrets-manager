@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-08-28"
+lastupdated: "2026-11-23"
 content-type: tutorial
 services: secrets-manager, cloud-object-storage
 account-plan: paid
@@ -346,7 +346,7 @@ To retrieve an IAM credential from the {{site.data.keyword.cloud_notm}} CLI, you
           "access_groups": [
             "AccessGroupId-e7e1a364-c5b9-4027-b4fe-083454499a20"
           ],
-          "api_key": "pVTL3W7o1uqIWSE8sSh8ebNhRN4-d1D0W9GcPVgwcLUr",
+          "api_key": "<api_key>",
           "created_by": "iam-ServiceId-222b47ab-b08e-4619-b68f-8014a2c3acb8",
           "creation_date": "2020-12-15T14:31:42Z",
           "crn": "crn:v1:bluemix:public:secrets-manager:us-south:a/a5ebf2570dcaedf18d7ed78e216c263a:f1bc94a6-64aa-4c55-b00f-f6cd70e4b2ce:secret:cb7a2502-8ede-47d6-b5b6-1b7af6b6f563",
@@ -387,7 +387,7 @@ To retrieve an IAM credential from the {{site.data.keyword.cloud_notm}} CLI, you
 
 By using the API key that you retrieved in the previous step, you can generate an IAM access token. The token is valid only for the duration that you initially defined for the IAM credential.
 
-You can exchange the API key for an IAM access token by calling [IAM Identity Services API](/apidocs/iam-identity-token-api){: external}. To generate an IAM token, run the following cURL command from your command line.
+You can exchange the API key for an IAM access token by calling [IAM Identity Services API](/docs/apis/iam-identity-token-api){: external}. To generate an IAM token, run the following cURL command from your command line.
 
 ```sh
 export IAM_TOKEN=`curl -X POST \
@@ -531,4 +531,4 @@ Great job! In this tutorial, you learned how to set up {{site.data.keyword.secre
 
 - Learn more about [secret types](/docs/secrets-manager?topic=secrets-manager-what-is-secret).
 - Design an access strategy with [secret groups](/docs/secrets-manager?topic=secrets-manager-secret-groups).
-- Learn more about the [{{site.data.keyword.secrets-manager_short}} API](/apidocs/secrets-manager/secrets-manager-v2){: external}.
+- Learn more about the [{{site.data.keyword.secrets-manager_short}} API](/docs/apis/secrets-manager/secrets-manager-v2){: external}.

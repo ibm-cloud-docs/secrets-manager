@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-04-22"
+lastupdated: "2026-11-23"
 
 keywords: IAM credentials, dynamic, IAM API key IAM credentials engine
 
@@ -247,7 +247,7 @@ For step-by-step instructions to create an {{site.data.keyword.cloud_notm}} API 
 ### Using IAM service authorization
 {: #api-s2s}
 
-The following example shows a query that you can use to configure the IAM credentials engine for your instance when using IAM service authorization. Learn more in {{site.data.keyword.cloud_notm}} IAM's [API Docs](/apidocs/iam-policy-management#create-policy).
+The following example shows a query that you can use to configure the IAM credentials engine for your instance when using IAM service authorization. Learn more in {{site.data.keyword.cloud_notm}} IAM's [API Docs](/docs/apis/iam-policy-management#create-policy).
 
 ```sh
 curl -X POST 'https://iam.cloud.ibm.com/v1/policies' -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' -d '{
