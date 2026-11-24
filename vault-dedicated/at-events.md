@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-11-05"
+lastupdated: "2026-11-23"
 
 keywords: activity tracking events for Vault Dedicated, Vault Dedicated events, Secrets Manager Vault Dedicated audit events
 
@@ -114,14 +114,26 @@ The action value can be replaced with any other applicable action.
 ### Find unauthorized access attempts
 {: #query-specific-at}
 
-To see unauthorized access attempts, run the following query.
+To see unauthorized access attempts, run the following query in {{site.data.keyword.logs_full_notm}}:
 
 ```sh
 host:secrets-manager reason.reasonType:unauthorized
 ```
 {: codeblock}
 
-The `reason.reasonType` value is emitted in all lowercase. A query that uses `Unauthorized` (capital U) returns no results. For more information, see [Known issues and limits for the Vault Dedicated plan](/docs/secrets-manager?topic=secrets-manager-known-issues-and-limits-vault-dedicated).
+In the Vault Dedicated plan, the `reason.reasonType` field is emitted in **all lowercase** (`unauthorized`). Running queries with title case (`reason.reasonType:Unauthorized`) returns zero results because {{site.data.keyword.logs_full_notm}} performs exact-match filtering.
+{: important}
+
+To write alert rules or queries that capture both unauthorized requests (HTTP 401) and malformed or invalid requests (HTTP 400), run the following compound query:
+
+```sh
+host:secrets-manager (reason.reasonCode:401 OR reason.reasonCode:400)
+```
+{: codeblock}
+
+To scope the query to a specific instance, replace `host:secrets-manager` with `app:{INSTANCE_CRN}`.
+
+Activity tracking events originating from the Vault **root namespace** are service-managed and not delivered to customer logs. Only events from **customer-managed namespaces** are forwarded to {{site.data.keyword.logs_full_notm}}. For more information, see [Known issues and limits for the Vault Dedicated plan](/docs/secrets-manager?topic=secrets-manager-known-issues-and-limits-vault-dedicated).
 {: note}
 
 ## How event fields are structured
@@ -209,9 +221,14 @@ The following table lists the activity tracking events for access control list p
 ## Token operation events
 {: #token-operations}
 
-Token operations generate activity tracking events when authentication tokens are created, inspected, renewed, or revoked. To help monitor these events, you can track token lifecycles and secure client access to your instance resources.
+Token operations generate activity tracking events when authentication tokens are created, inspected, renewed, or revoked.
 
-The following table lists the activity tracking events for token operations:
+Distinguish between two categories of token operations and their assigned severity levels:
+
+- **Instance Management Admin Tokens:** Managed via the IBM Cloud control plane. Both creation and revocation affect administrative credentials and are assigned **`critical`** severity.
+- **Vault Runtime Tokens (`auth/token/*`):** Managed via the Vault API. Vault records all `POST` calls to `auth/token/*` as `update` in its audit log. Therefore, all runtime token operations produce **`warning`** severity, including token creation (**Rule 2**).
+
+The following table lists the activity tracking events for runtime token operations:
 
 | Action | Vault path | Vault operation¹ | Severity |
 |---|---|---|---|
@@ -221,7 +238,7 @@ The following table lists the activity tracking events for token operations:
 | `secrets-manager.token.revoke` | `auth/token/revoke` | `update` | `warning` |
 {: caption="Token operation events" caption-side="bottom"}
  
-Vault records all `POST` calls to `auth/token/*` as `update` in its audit log. Therefore, all token operations produce `warning` severity, including token creation.
+Vault records all `POST` calls to `auth/token/*` as `update` in its audit log. Therefore, all runtime token operations produce `warning` severity, including token creation.
 
 ## Auth method operation events
 {: #auth-method-operations}
@@ -706,36 +723,38 @@ Enable a key value version 2.0 engine at mount path `my-kv`:
 ```
 {: codeblock}
 
-## System-generated events
+## Mount resolution background events
 {: #system-generated-events}
 
-These events appear automatically in your logs as a side effect of Vault CLI and UI operations. They are not triggered directly by you.
+When you execute Key-Value (KV) operations by using the Vault CLI or the Vault Web UI, the client automatically makes an internal pre-flight call to `/v1/sys/internal/ui/mounts/<mount>` to discover mount metadata and determine the KV secrets engine version (KV v1 vs KV v2) before performing the requested operation.
 
-The following table lists the system-generated events:
+This internal mount resolution generates an automated background activity tracking event: `secrets-manager.internal.ui.mounts.<mount>`.
+
+The following table lists the mount resolution background events:
 
 | Event | Action | Severity | Triggered by |
 |---|---|---|---|
-| Vault CLI mount resolution | `secrets-manager.internal.ui.mounts.secrets` | `normal` | Generated automatically on every KV CLI or UI operation |
-{: caption="System-generated events" caption-side="bottom"}
+| Vault CLI and UI mount resolution | `secrets-manager.internal.ui.mounts.secrets` | `normal` | Generated automatically on every KV CLI or UI operation |
+{: caption="Mount resolution background events" caption-side="bottom"}
 
-You will see this event paired with every KV operation. It can safely be filtered out by using `-action:secrets-manager.internal.ui.mounts.secrets` in your IBM Cloud Logs queries.
+You will see a `secrets-manager.internal.ui.mounts.secrets` event paired with every KV secret read, write, update, or delete operation. This event is expected operational telemetry and does not represent an extra secret access, error, or security issue.
 
-## Instance management events
-{: #instance-management-events}
+### Filtering mount resolution events from logs
+{: #filter-internal-ui-mounts}
 
-These events are generated by IBM Cloud control-plane operations on your instance. The action values are fixed strings, not path-derived.
+To filter out these paired background events from your {{site.data.keyword.logs_full_notm}} queries and views, use the `-action:` negation operator:
 
-The following table lists the activity tracking events for instance management operations:
+```sh
+host:secrets-manager -action:secrets-manager.internal.ui.mounts.secrets
+```
+{: codeblock}
 
-| Operation | Action | Severity |
-|---|---|---|
-| Read instance details | `secrets-manager.instance.read` | `normal` |
-| Create a log destination | `secrets-manager.destination.create` | `warning` |
-| List log destinations | `secrets-manager.destinations.list` | `normal` |
-| Read a log destination | `secrets-manager.destination.read` | `normal` |
-| Update a log destination | `secrets-manager.destination.update` | `warning` |
-| Delete a log destination | `secrets-manager.destination.delete` | `critical` |
-{: caption="Instance management events" caption-side="bottom"}
+To scope the query to a specific instance while filtering out mount resolution events, run:
+
+```sh
+app:{INSTANCE_CRN} -action:secrets-manager.internal.ui.mounts.secrets
+```
+{: codeblock}
 
 ## Failure events
 {: #failure-events}
@@ -772,18 +791,19 @@ All events you receive in your IBM Cloud Logs instance are governed by the follo
 ### Rule 1 — How the action field is constructed
 {: #rule-1-action-field}
 
-The action field is derived from the Vault request path, not a fixed string.
+For runtime Vault API operations, the `action` field is dynamically derived from the Vault request path, rather than using a fixed static CADF string (such as `service.resource.verb`).
 
 ```
 action = "secrets-manager." + <Vault request path with the mount name removed and "/" replaced by ".">
 ```
 {: codeblock}
 
-The mount name is always the first segment of the Vault path and is always dropped. Everything after it becomes the action suffix.
+- **Mount name dropped:** The mount name is always the first segment of the Vault path and is always dropped.
+- **Slashes replaced by dots:** Everything after the mount name becomes the dot-separated action suffix.
 
-The following table shows examples of how the action field is constructed:
+The following table shows examples of how the action field is constructed across different engines and paths:
 
-| Vault path called | Mount name | Action produced |
+| Vault path called | Mount name (dropped) | Action produced |
 |---|---|---|
 | `secrets/data/my-key` | `secrets` | `secrets-manager.data.my-key` |
 | `my-kv/data/my-key` | `my-kv` | `secrets-manager.data.my-key` |
@@ -796,12 +816,12 @@ The following table shows examples of how the action field is constructed:
 
 Because the mount name is always dropped, two operations on different mounts with the same sub-path produce the same action value. Always use `target.name` to identify the exact mount and resource that was accessed.
 
-For any secrets engine not listed in this page, apply this rule to the HashiCorp Vault API paths for that engine to determine the action values you will see.
+For any secrets engine not listed on this page, apply this rule to the HashiCorp Vault API paths for that engine to determine the exact action value emitted in {{site.data.keyword.logs_full_notm}}.
 
 ### Rule 2 — How the severity field is determined
 {: #rule-2-severity-field}
 
-Severity is set by the Vault operation type, not the path or engine.
+Severity is determined by the underlying Vault operation type, not the path or engine.
 
 The following table lists the severity levels for each Vault operation type:
 
@@ -814,5 +834,19 @@ The following table lists the severity levels for each Vault operation type:
 | `delete` | `critical` | Deleting a secret, deleting a policy, disabling a mount |
 {: caption="Severity field determination" caption-side="bottom"}
 
-Vault records most `POST` requests as `update`. This means token creation, certificate issuance, and Secret ID generation all produce `warning` severity even though they create new resources.
+Vault records most `POST` requests as `update` in its underlying audit log. This means token creation, certificate issuance, and Secret ID generation all produce `warning` severity even though they create new resources.
 {: note}
+
+#### Token operations severity comparison
+{: #token-severity-comparison}
+
+The following table contrasts the severity levels assigned across instance-level admin tokens versus runtime Vault tokens:
+
+| Token Operation Type | Action | Assigned Severity | Reason |
+|---|---|---|---|
+| Admin token creation | `secrets-manager.admin-token.create` | `critical` | Administrative credential creation in control plane |
+| Admin token revocation | `secrets-manager.admin-tokens.delete` | `critical` | Administrative credential revocation in control plane |
+| Runtime token creation | `secrets-manager.token.create` | `warning` | Vault records `POST` as `update` in audit log (**Rule 2**) |
+| Runtime token renewal | `secrets-manager.token.renew` | `warning` | Vault records `POST` as `update` in audit log (**Rule 2**) |
+| Runtime token revocation | `secrets-manager.token.revoke` | `warning` | Vault records `POST` as `update` in audit log (**Rule 2**) |
+{: caption="Token operations severity comparison" caption-side="bottom"}

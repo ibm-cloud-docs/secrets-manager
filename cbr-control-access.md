@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-10-28"
+lastupdated: "2026-11-23"
 
 keywords: context-based restrictions, access allowlist, network security, Vault Dedicated, API types, standard API, vault dedicated management API, vault dedicated runtime API
 
@@ -186,14 +186,14 @@ Review the following limitations before you create CBR rules for {{site.data.key
 :   CBR rules do not restrict provisioning or de-provisioning operations. Use IAM policies to control who can create or delete {{site.data.keyword.secrets-manager_short}} instances.
 
 **Some platform API actions are not protected**
-:   Context-based restrictions protect actions associated with the [{{site.data.keyword.secrets-manager_short}} API](/apidocs/secrets-manager/secrets-manager-v2) and the Resource Management API type. The following platform API actions are not protected by context-based restrictions. Refer to the API docs for the specific action IDs.
+:   Context-based restrictions protect actions associated with the [{{site.data.keyword.secrets-manager_short}} API](/docs/apis/secrets-manager/secrets-manager-v2) and the Resource Management API type. The following platform API actions are not protected by context-based restrictions. Refer to the API docs for the specific action IDs.
    - [Resource instance APIs](/apidocs/resource-controller/resource-controller)
    - [Resource keys APIs](/apidocs/resource-controller/resource-controller)
    - [IAM policy APIs](/apidocs/iam-policy-management#list-policies)
-   - [Global search APIs](/apidocs/search)
-   - Global tagging [Attach](/apidocs/tagging#attach-tag) and [Detach](/apidocs/tagging#detach-tag) APIs
-   - [Context-based restriction rule APIs](/apidocs/context-based-restrictions#create-rule)
-   - [Secrets Manager APIs](/apidocs/secrets-manager/secrets-manager-v2)
+   - [Global search APIs](/docs/apis/search)
+   - Global tagging [Attach](/docs/apis/tagging#attach-tag) and [Detach](/docs/apis/tagging#detach-tag) APIs
+   - [Context-based restriction rule APIs](/docs/apis/context-based-restrictions#create-rule)
+   - [Secrets Manager APIs](/docs/apis/secrets-manager/secrets-manager-v2)
 
 ## Next steps
 {: #cbr-next-steps}

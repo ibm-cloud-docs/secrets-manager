@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-04-22"
+lastupdated: "2026-11-23"
 
 keywords: IAM credentials, dynamic, IAM API key, IAM secret engine, IAM secrets engine
 
@@ -290,7 +290,7 @@ curl -X POST
 {: curl}
 
 
-A successful request returns the ID value of the secret, along with other metadata. After the secret reaches the end of its lease, the credentials are revoked automatically. For more information, check out the [API reference](/apidocs/secrets-manager/secrets-manager-v2).
+A successful request returns the ID value of the secret, along with other metadata. After the secret reaches the end of its lease, the credentials are revoked automatically. For more information, check out the [API reference](/docs/apis/secrets-manager/secrets-manager-v2).
 
 If `reuse_api_key` is `false` for IAM credentials, manual rotation for the secret isn't supported. For more information, see [Manually rotating secrets](/docs/secrets-manager?topic=secrets-manager-manual-rotation).
 {: important}
@@ -336,7 +336,7 @@ curl -X POST
 {: codeblock}
 {: curl}
 
-A successful request returns the ID value of the secret, along with other metadata. For more information, check out the [API reference](/apidocs/secrets-manager/secrets-manager-v2).
+A successful request returns the ID value of the secret, along with other metadata. For more information, check out the [API reference](/docs/apis/secrets-manager/secrets-manager-v2).
 
 ## Creating IAM credentials with Terraform
 {: #iam-credentials-terraform}

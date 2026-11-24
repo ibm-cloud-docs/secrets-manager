@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-08-31"
+lastupdated: "2026-11-23"
 
 keywords: tutorial, Secrets Manager
 
@@ -774,6 +774,6 @@ As you construct your [YAML document](#tutorial-kubernetes-secrets-update-deploy
 Great job! In this tutorial, you learned how to set up {{site.data.keyword.secrets-manager_short}} to securely populate application secrets to your cluster. Check out more resources to help you get started with {{site.data.keyword.secrets-manager_short}}.
 
 - Review the [secret types in {{site.data.keyword.secrets-manager_short}}](https://external-secrets.io/latest/provider/ibm-secrets-manager/){: external} that are supported by External Secrets Operator.
-- Learn more about the [{{site.data.keyword.secrets-manager_short}} API](/apidocs/secrets-manager/secrets-manager-v2).
+- Learn more about the [{{site.data.keyword.secrets-manager_short}} API](/docs/apis/secrets-manager/secrets-manager-v2).
 
 To work with Vault Dedicated and {{site.data.keyword.containershort}}, you need to create a cluster in your {{site.data.keyword.cloud_notm}} account and configure access to your Vault Dedicated instance.

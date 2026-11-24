@@ -2,7 +2,7 @@
 
 copyright:
   years: 2021, 2026
-lastupdated: "2026-11-10"
+lastupdated: "2026-11-23"
 
 keywords:
 
@@ -49,7 +49,7 @@ For more information about your responsibilities when using {{site.data.keyword.
 {: #data-portability-procedures}
 
 {{site.data.keyword.secrets-manager_short}} provides mechanisms to export your content that uploaded, stored, and processed using the service.  
-All data available within the service can be accessed using the {{site.data.keyword.secrets-manager_short}} service APIs as described in the [API documentation](/apidocs/secrets-manager/secrets-manager-v2).
+All data available within the service can be accessed using the {{site.data.keyword.secrets-manager_short}} service APIs as described in the [API documentation](/docs/apis/secrets-manager/secrets-manager-v2).
 
    - To export a secret group use the [Get a secret group](/apidocs/secrets-manager/secrets-manager-v2#get-secret-group) REST API.
    - To export a secret use the [Get a secret](/apidocs/secrets-manager/secrets-manager-v2#get-secret) REST API.
@@ -59,7 +59,7 @@ All data available within the service can be accessed using the {{site.data.keyw
 {: #data-portability-data-formats}
 
 The format of the data exported from the {{site.data.keyword.secrets-manager_short}} service APIs is JSON.  
-The schema of the exported data is described in the {{site.data.keyword.secrets-manager_short}} service [API documentation](/apidocs/secrets-manager/secrets-manager-v2).
+The schema of the exported data is described in the {{site.data.keyword.secrets-manager_short}} service [API documentation](/docs/apis/secrets-manager/secrets-manager-v2).
 
 
 [Swagger UI](/docs/secrets-manager?topic=secrets-manager-endpoints&q=openapi&tags=secrets-manager#public-endpoints). 

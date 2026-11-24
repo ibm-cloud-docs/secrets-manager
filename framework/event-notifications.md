@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-08-31"
+lastupdated: "2026-11-23"
 
 keywords: event notifications for {{site.data.keyword.secrets-manager_short}}, event notifications integration for {{site.data.keyword.secrets-manager_short}}, alerts for {{site.data.keyword.secrets-manager_short}}
 
@@ -244,7 +244,7 @@ curl -X POST
 {: curl}
 
 
-A successful request returns the CRN value of your connected {{site.data.keyword.en_short}} service instance. For more information about the required and optional request parameters, see the [API docs](/apidocs/secrets-manager/secrets-manager-v2).
+A successful request returns the CRN value of your connected {{site.data.keyword.en_short}} service instance. For more information about the required and optional request parameters, see the [API docs](/docs/apis/secrets-manager/secrets-manager-v2).
 
 
 ### Connecting to {{site.data.keyword.en_short}} with Terraform
@@ -303,7 +303,7 @@ curl -X GET
 {: codeblock}
 {: curl}
 
-A successful request returns an HTTP `200 OK` response to indicate that a test event was forwarded successfully to your connected {{site.data.keyword.en_short}} service instance. For more information, see the [API docs](/apidocs/secrets-manager/secrets-manager-v2).
+A successful request returns an HTTP `200 OK` response to indicate that a test event was forwarded successfully to your connected {{site.data.keyword.en_short}} service instance. For more information, see the [API docs](/docs/apis/secrets-manager/secrets-manager-v2).
 
 
 ## Delivering notifications to select destinations
@@ -398,5 +398,3 @@ Review following table for more information about event notification properties.
 | `source_instance_dashboard_url` | The URL to your {{site.data.keyword.secrets-manager_short}} service dashboard in the console. |
 | `source_service` | The display name of the service that sent the event notification. |
 {: caption="Properties in an event notification payload" caption-side="bottom"} 
-
-

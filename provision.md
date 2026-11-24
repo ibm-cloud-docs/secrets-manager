@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-11-10"
+lastupdated: "2026-11-23"
 
 keywords: provsion Secrets Manager, create Secrets Manager instance, dedicated instance, trial plan
 
@@ -172,7 +172,7 @@ For more information on the different available plans, see [Feature overview](/d
 
 To create an instance of {{site.data.keyword.secrets-manager_short}} from API, complete the following steps.
 
-For additional programming languages support, see the [Resource Controller API Docs](/apidocs/resource-controller/resource-controller#create-resource-instance).
+For additional programming languages support, see the [Resource Controller API Docs](/docs/apis/resource-controller/resource-controller#create-resource-instance).
 {: tip}
 
 1. Obtain an IBM Cloud IAM access token.

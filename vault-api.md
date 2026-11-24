@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-11-10"
+lastupdated: "2026-11-23"
 
 keywords: Secrets Manager Vault, Vault APIs, HashiCorp, Vault, Vault wrapper, use Vault with Secrets Manager
 
@@ -61,7 +61,7 @@ subcollection: secrets-manager
 Use the HashiCorp Vault HTTP API to log in and manage secrets in {{site.data.keyword.secrets-manager_full}}, so you can reuse your existing Vault API format and guidelines.
 {: shortdesc}
 
-To use the standard REST API for {{site.data.keyword.secrets-manager_short}}, check out the [{{site.data.keyword.secrets-manager_short}} API reference](/apidocs/secrets-manager/secrets-manager-v2){: external}.
+To use the standard REST API for {{site.data.keyword.secrets-manager_short}}, check out the [{{site.data.keyword.secrets-manager_short}} API reference](/docs/apis/secrets-manager/secrets-manager-v2){: external}.
 
 ## Overview
 {: #vault-api-overview}
@@ -70,7 +70,7 @@ To use the standard REST API for {{site.data.keyword.secrets-manager_short}}, ch
 
 All operations follow the REST API standards that are available for the Vault HTTP APIs. For more information about how to authenticate and use the Vault HTTP APIs, check out the [Vault documentation](https://developer.hashicorp.com/vault/api-docs){: external}.
 
-{{site.data.keyword.secrets-manager_short}} limits Vault access to only specific paths that help you to work with secrets and log in to your instance. All other paths return an HTTP `403 Forbidden` response status code. Plug-ins and other components that are offered by HashiCorp Vault might not be accessible by {{site.data.keyword.secrets-manager_short}}. For more information, see the [FAQs](/docs/secrets-manager?topic=secrets-manager-faqs#faq-differences-vault).
+{{site.data.keyword.secrets-manager_short}} limits Vault access to only specific paths that help you to work with secrets and log in to your instance. All other paths return an HTTP `403 Forbidden` response status code. Plug-ins and other components that are offered by HashiCorp Vault might not be accessible by {{site.data.keyword.secrets-manager_short}}. For more information, see the [FAQs](/docs/secrets-manager?topic=secrets-manager-faqs-trial-standard#faq-differences-vault).
 {: important}
 
 ### Endpoint URLs
