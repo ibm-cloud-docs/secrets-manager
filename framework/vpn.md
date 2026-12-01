@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-11-08"
+lastupdated: "2026-12-01"
 
 keywords: isolation for {{site.data.keyword.secrets-manager_short}}, service endpoints for {{site.data.keyword.secrets-manager_short}}, private network for {{site.data.keyword.secrets-manager_short}}, network isolation in {{site.data.keyword.secrets-manager_short}}, non-public routes for {{site.data.keyword.secrets-manager_short}}, private connection for {{site.data.keyword.secrets-manager_short}}, vpn
 
@@ -408,7 +408,7 @@ When you modify VPN routes, disconnect and reconnect the VPN client to receive t
    - Check VPN server and VPE lifecycle states are `stable/ok`.
 - Using your browser, open the {{site.data.keyword.secrets-manager_short}} private-only UI.
 
-## Troubleshooting on macOS (routing and VPN) 
+## Troubleshooting on macOS (routing and VPN)
 {: #vpn-troubleshoot}
 
 Common symptoms in Mac:

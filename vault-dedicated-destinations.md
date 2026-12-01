@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-11-03"
+lastupdated: "2026-12-01"
 
 keywords: Vault Dedicated destinations, destination resource, private network link, IBM Cloud Databases private endpoint, Vault Dedicated outbound connectivity, create destination, delete destination, destination lifecycle states, ibm_cloud_database, Vault database secrets engine
 
@@ -66,7 +66,8 @@ Destination resources are control-plane objects. You create and manage them thro
 ## Before you begin
 {: #vault-dedicated-destinations-before-you-begin}
 
-- You must have the IAM **Writer** or **Manager** role on the Vault Dedicated instance.
+- To create, update, or delete a destination, you must have the IAM **Manager** role on the Vault Dedicated instance.
+- To list or read destinations, you must have the **Manager**, **Writer**, **Reader**, or **SecretsReader** role on the Vault Dedicated instance.
 - You must create a service-to-service IAM authorization policy with {{site.data.keyword.secrets-manager_short}} as the source and the target {{site.data.keyword.cloud_notm}} Databases instance as the target, granting the **Viewer** and **Authorization Delegator** roles. For instructions, see [Using authorizations to grant access between services](/docs/account?topic=account-serviceauth){: external}.
 - The target {{site.data.keyword.cloud_notm}} Databases instance must have private endpoints enabled. ICD instances with only public endpoints are not supported. If the instance has no private endpoints, the API returns an HTTP 422 error.
 - Have the CRN of the target {{site.data.keyword.cloud_notm}} Databases instance ready.
@@ -104,6 +105,8 @@ The following table describes each state that a destination can have during its 
 {: #vault-dedicated-destinations-create}
 
 Create a destination to establish a private network link between your Vault Dedicated cluster and an {{site.data.keyword.cloud_notm}} Databases instance.
+
+Requires the **Manager** role (`secrets-manager.destination.create`).
 
 **Rate limit:** 10 create requests per instance per minute.
 **Quota:** Maximum 20 destinations per instance.
@@ -164,6 +167,8 @@ The following example shows the response that the API returns after the destinat
 
 Retrieve the current state of a destination at any time.
 
+Requires the **Manager**, **Writer**, **Reader**, or **SecretsReader** role (`secrets-manager.destination.read`, `secrets-manager.destinations.list`).
+
 ```sh
 GET /v2/instances/{instance_id}/destinations/{destination_id}
 ```
@@ -186,6 +191,8 @@ GET /v2/instances/{instance_id}/destinations?state=failed
 
 Only `name` and `description` can be updated. The `crn` (connectivity target) is immutable after creation.
 
+Requires the **Manager** role (`secrets-manager.destination.update`).
+
 ```sh
 PATCH /v2/instances/{instance_id}/destinations/{destination_id}
 ```
@@ -196,6 +203,8 @@ To change the target, delete the destination and create a new one.
 {: #vault-dedicated-destinations-delete}
 
 Deleting a destination revokes the private network path for that instance and returns it to the secure default.
+
+Requires the **Manager** role (`secrets-manager.destination.delete`).
 
 ```sh
 DELETE /v2/instances/{instance_id}/destinations/{destination_id}

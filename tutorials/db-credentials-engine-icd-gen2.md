@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-11-05"
+lastupdated: "2026-12-01"
 
 keywords: Vault Dedicated, database credentials engine, Gen2, ICD, IBM Cloud Databases, PostgreSQL, MongoDB, MySQL, Redis, Elasticsearch, dynamic credentials, DB engine
 
@@ -97,6 +97,7 @@ Before you begin, make sure that you have the following:
 
 - A [Vault Dedicated plan instance](/docs/secrets-manager?topic=secrets-manager-setting-up-vault-dedicated-instance&interface=ui) of {{site.data.keyword.secrets-manager_full}}.
 - The [Vault CLI](https://developer.hashicorp.com/vault/install){: external}.
+- The IAM **Manager** role on the Vault Dedicated instance, which is required to create a destination and to generate an admin token.
 - The {{site.data.keyword.cloud_notm}} CLI with the [{{site.data.keyword.secrets-manager_short}} instance management CLI plug-in](/docs/secrets-manager?topic=secrets-manager-secrets-manager-management-cli), which you use to generate an admin token.
 
    ```sh
@@ -230,7 +231,9 @@ Install the client for your database on the VSI, and look up the command that yo
 {: #db-credentials-icd-gen2-create-db}
 {: step}
 
-For MongoDB and MySQL, the Vault connection and role refer to a user-created database rather than an {{site.data.keyword.cloud_notm}} created and managed database. Create it before you configure Vault. Skip this step for PostgreSQL, Redis, and Elasticsearch.
+For MongoDB and MySQL, you must create your own database for Vault to use. You can't modify the default `ibmclouddb` database because {{site.data.keyword.cloud_notm}} manages it, so Vault can't create users or grants in it. Vault creates and revokes credentials on the database that you specify in the connection and the role, so create this database before you configure Vault. You can create as many databases as you need in your instance.
+
+Skip this step for PostgreSQL, Redis, and Elasticsearch. For PostgreSQL, you can use the default `ibmclouddb` database or any database that you create. Redis and Elasticsearch don't use a named database in the Vault connection.
 
 1. Choose a name for the database, such as `icdtest`. This is the `${yourdatabase}` value in the later steps.
 2. On the VSI, connect to your database by using the command from [Connect to your database from the VSI](#db-credentials-icd-gen2-connect). Use the service credential username and password.
@@ -327,20 +330,20 @@ For MongoDB and MySQL, the database that you named `${yourdatabase}` must exist 
    | Database | `${parameters}` | How to build `${connection_url}` | Example |
    |----------|-----------------|----------------------------------|---------|
    | PostgreSQL | `connection_url='${connection_url}'` | Copy `connection.postgres.composed[0]`. Replace the username with `{{username}}` and the password with `{{password}}`, and replace `ibmclouddb` with `${yourdatabase}`. | `postgres://{{username}}:{{password}}@${yourhost}:${yourport}/${yourdatabase}?sslmode=verify-full` |
-   | MongoDB | `connection_url='${connection_url}'` | Copy `connection.mongodb.composed[0]`. Replace `$MONGOUSER` with `{{username}}` and `$MONGOPASS` with `{{password}}`, and replace `ibmclouddb` with `${yourdatabase}`. Keep every host in the list. | `mongodb://{{username}}:{{password}}@${yourhost1}:${yourport1},${yourhost2}:${yourport2},${yourhost3}:${yourport3}/${yourdatabase}?authSource=admin&replicaSet=replset` |
+   | MongoDB | `connection_url='${connection_url}'` | Copy `connection.mongodb.composed[0]`. Replace `$MONGOUSER` with `{{username}}` and `$MONGOPASS` with `{{password}}`, and replace `ibmclouddb` with `${yourdatabase}`. Keep every host in the list. | `mongodb://{{username}}:{{password}}@${yourhost1}:${yourport1},${yourhost2}:${yourport2},${yourhost3}:${yourport3}/${yourdatabase}?authSource=admin&replicaSet=replset&tls=true` |
    | MySQL | `connection_url='${connection_url}'` | Build it from the hostname and port in `connection.mysql.hosts[0]`. | `{{username}}:{{password}}@tcp(${yourhost}:${yourport})/${yourdatabase}?tls=true` |
    | Redis | `host=${yourhost} port=${yourport} tls=true ca_cert=@isrg-root-x1.pem` | Not applicable. Redis doesn't use a URL. | Not applicable. |
    | Elasticsearch | `url='${connection_url}'` | Copy `connection.elasticsearch.composed[0]`. Replace `$PASSWORD` with `{{password}}`. Keep the username that is already in the URL. | `https://${yourusername}:{{password}}@${yourhost}:${yourport}` |
    {: caption="Database-specific connection parameters" caption-side="bottom"}
 
-   Keep any query parameters, such as `sslmode`, `authSource`, and `replicaSet`, exactly as they appear in the `composed[0]` value of your service credential.
+   Keep any query parameters, such as `sslmode`, `authSource`, and `replicaSet`, exactly as they appear in the `composed[0]` value of your service credential. Every database connection must use TLS: `sslmode=verify-full` for PostgreSQL, `tls=true` for MongoDB, MySQL, and Redis, and `https` for Elasticsearch.
 
    Keep the `{{username}}` and `{{password}}` template placeholders exactly as shown and do not substitute real values. Vault replaces them at run time when it verifies and manages the connection. Replacing them with literal values causes the connection to fail. You must use the private endpoint.
    {: important}
 
 3. For Redis only, download the ISRG Root X1 certificate from [Let's Encrypt certificates](https://letsencrypt.org/certificates/){: external} and save it as `isrg-root-x1.pem` in your current directory.
 
-   Because of a known issue, Redis connections require a CA certificate, even though all Gen2 certificates are issued through Let's Encrypt. For all other databases, don't supply a certificate.
+   {{site.data.keyword.cloud_notm}} Databases Gen2 instances of all database types use TLS certificates that are issued by Let's Encrypt. For Redis, include the ISRG Root X1 certificate in the connection by using `ca_cert`. For PostgreSQL, MongoDB, MySQL, and Elasticsearch, don't supply a certificate.
    {: important}
 
 4. Create the connection.
