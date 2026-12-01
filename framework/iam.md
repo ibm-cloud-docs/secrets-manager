@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-10-30"
+lastupdated: "2026-12-01"
 
 keywords: IAM access for Secrets Manager, permissions for Secrets Manager, identity and access management for Secrets Manager, roles for Secrets Manager, actions for Secrets Manager, assigning access for Secrets Manager
 
@@ -171,6 +171,11 @@ The following actions are specific to the [Vault Dedicated]{: tag-green} plan:
 | `secrets-manager.destination.read` | Read a destination resource for the instance. | Manager, Reader, Writer, SecretsReader |
 | `secrets-manager.destination.update` | Update a destination resource for the instance. | Manager |
 | `secrets-manager.destination.delete` | Delete a destination resource for the instance. | Manager |
+| `secrets-manager.hsm-destination.create` | Create an HSM destination resource (destination, path, server CA, client certificate, or high availability (HA) group). Also applies to `POST` operations such as applying the configuration, running health checks, building a path, and resetting a path. | Manager |
+| `secrets-manager.hsm-destinations.list` | List HSM destinations, paths, server CAs, client certificates, or HA groups. | Manager |
+| `secrets-manager.hsm-destination.read` | Get a single HSM destination resource, or get the destination health snapshot. | Manager |
+| `secrets-manager.hsm-destination.update` | Update an HSM destination resource, including activating a server CA or client certificate. | Manager |
+| `secrets-manager.hsm-destination.delete` | Delete an HSM destination resource. | Manager |
 {: caption="Service actions - {{site.data.keyword.secrets-manager_short}} Vault Dedicated plan" caption-side="bottom"}
 
 ## Assigning access to {{site.data.keyword.secrets-manager_short}}
