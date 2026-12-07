@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-11-05"
+lastupdated: "2026-12-07"
 
 keywords: Secrets Manager, Vault Dedicated, admin tokens, instance management API
 
@@ -105,8 +105,8 @@ For day-to-day operations, configure Vault authentication methods such as AppRol
 
 The Instance Management API exposes the following operations for managing admin tokens:
 
-- **Generate an admin token** – Creates a new Vault admin token for use with the CLI, API, or Terraform. For full request and response details, see [Generating an admin token](/docs/secrets-manager?topic=secrets-manager-vault-dedicated-apis#managing-admin-tokens) for CLI, API, and Terraform.
+- **Generate an admin token** – Creates a new Vault admin token for use with the CLI, API, or Terraform. For full request and response details, see [Generating an admin token](/docs/secrets-manager?topic=secrets-manager-vault-dedicated-apis&interface=cli#managing-admin-tokens) for CLI, API, and Terraform.
 
 - **Revoke all admin tokens** – Immediately invalidates all active admin tokens for your instance, requiring new tokens to be generated for future administrative access. See [Revoking all admin tokens](/docs/secrets-manager?topic=secrets-manager-vault-dedicated-apis&interface=ui#revoke-admin-tokens-ui) in the Instance Management API reference.
 
-For authentication requirements, base URL details, and full request and response specifications for both operations, see [Instance Management API reference](/docs/secrets-manager?topic=secrets-manager-vault-dedicated-apis#managing-admin-tokens).
+For authentication requirements, base URL details, and full request and response specifications for both operations, see [Instance Management API reference](/docs/secrets-manager?topic=secrets-manager-vault-dedicated-apis&interface=cli#managing-admin-tokens).

@@ -186,6 +186,8 @@ toc:
             navtitle: Working with the Databases secrets engine
           - topic: vault-dedicated-destinations.md
             navtitle: Configuring outbound connectivity destinations
+          - topic: vault-dedicated-hsm-destinations.md
+            navtitle: Generating X.509 certificates with HSM keys
       - topicgroup:
           label: Connecting integrations
           topics:

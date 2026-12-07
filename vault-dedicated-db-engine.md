@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-11-03"
+lastupdated: "2026-12-07"
 
 keywords: Vault Dedicated, database secrets engine, dynamic credentials, IBM Cloud Databases, PostgreSQL, MySQL, MongoDB, Redis, Elasticsearch, ICD
 
@@ -98,7 +98,7 @@ Before you configure the Databases secrets engine, ensure that you have the foll
 
 - A running [Vault Dedicated]{: tag-green} instance. See [Setting up your Vault Dedicated instance](/docs/secrets-manager?topic=secrets-manager-setting-up-vault-dedicated-instance).
 - An {{site.data.keyword.cloud_notm}} Databases instance with private endpoints enabled.
-- A service-to-service IAM authorization policy configured with {{site.data.keyword.secrets-manager_short}} as the source and your {{site.data.keyword.cloud_notm}} Databases instance as the target, granting the **Viewer** and **Authorization Delegator** roles. See [Using authorizations to grant access between services](/docs/account?topic=account-serviceauth){: external}.
+- A service-to-service IAM authorization policy configured with {{site.data.keyword.secrets-manager_short}} as the source and your {{site.data.keyword.cloud_notm}} Databases instance as the target, granting the **Viewer** and **Authorization Delegator** roles. See [Using authorizations to grant access between services](/docs/iam?topic=iam-serviceauth){: external}.
 
   Without the service-to-service authorization, {{site.data.keyword.secrets-manager_short}} cannot establish a destination to the target database instance.
   {: important}
