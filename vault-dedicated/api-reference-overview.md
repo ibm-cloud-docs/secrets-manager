@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-11-04"
+lastupdated: "2026-12-07"
 
 keywords: Vault Dedicated API, Vault Dedicated CLI, HashiCorp Vault API, instance management API, Vault Dedicated reference
 
@@ -64,12 +64,12 @@ The Vault Dedicated plan uses two complementary sets of APIs and CLIs: the {{sit
 ## {{site.data.keyword.secrets-manager_short}} Instance Management API and CLI
 {: #vault-dedicated-ibm-reference}
 
-Use the {{site.data.keyword.secrets-manager_short}} Instance Management API and CLI to manage your Vault Dedicated service instance in {{site.data.keyword.cloud_notm}}. These tools cover control plane operations such as retrieving instance details and generating admin tokens.
+Use the {{site.data.keyword.secrets-manager_short}} Instance Management API and CLI to manage your Vault Dedicated service instance in {{site.data.keyword.cloud_notm}}. These tools cover control plane operations such as retrieving instance details, generating admin tokens, and managing outbound connectivity destinations.
 
 | Reference | Description |
 |-----------|-------------|
 | [Instance Management API reference](https://{DomainName}/apidocs/secrets-manager-instance-management/secrets-manager-instance-management-v2){: external} | Interactive API reference with SDK examples for managing your Vault Dedicated service instance. |
-| [Instance Management API reference (docs)](/docs/secrets-manager?topic=secrets-manager-vault-dedicated-apis) | Conceptual reference with usage examples for instance details and admin token operations. |
+| [Instance Management API reference (docs)](/docs/secrets-manager?topic=secrets-manager-vault-dedicated-apis) | Conceptual reference with usage examples for instance details, admin token, and destination operations. Includes CLI, API, and Terraform examples. |
 | [Instance Management CLI reference](/docs/secrets-manager?topic=secrets-manager-secrets-manager-management-cli) | {{site.data.keyword.cloud_notm}} CLI plug-in for managing your Vault Dedicated instance from the command line. |
 | [Instance Management CLI change log](/docs/secrets-manager?topic=secrets-manager-secrets-manager-management-cli-change-log) | History of changes to the Instance Management CLI plug-in. |
 {: caption="IBM Cloud secrets-manager_full_notm Instance Management reference" caption-side="bottom"}

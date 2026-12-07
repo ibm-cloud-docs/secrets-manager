@@ -2,9 +2,9 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-11-04"
+lastupdated: "2026-12-07"
 
-keywords: Secrets Manager, Vault Dedicated, API, admin tokens, instance details, wrapped token
+keywords: Secrets Manager, Vault Dedicated, API, CLI, Terraform, admin tokens, instance details, wrapped token, destinations
 
 subcollection: secrets-manager
 
@@ -59,7 +59,7 @@ subcollection: secrets-manager
 # Instance Management API reference
 {: #vault-dedicated-apis}
 
-Use the {{site.data.keyword.secrets-manager_full}} instance management API to manage service instances of the `Vault Dedicated` plan. For Vault runtime operations such as secrets management, authentication methods, and policies, use the HashiCorp Vault API.
+Use the {{site.data.keyword.secrets-manager_full}} instance management API, CLI, or Terraform to manage Vault Dedicated plan instances. For Vault runtime operations, use the HashiCorp Vault API, CLI, or Terraform provider.
 {: shortdesc}
 
 For the interactive API reference with SDK examples, see the [Instance Management API reference](https://{DomainName}/apidocs/secrets-manager-instance-management/secrets-manager-instance-management-v2){: external}.
@@ -68,7 +68,7 @@ For the interactive API reference with SDK examples, see the [Instance Managemen
 ## {{site.data.keyword.secrets-manager_short}} Instance Management API
 {: #ibm-cloud-instance-management-api}
 
-The {{site.data.keyword.secrets-manager_short}} instance management API provides control plane operations for managing your Vault Dedicated service instances. These APIs allow you to retrieve instance metadata, manage admin tokens, and configure instance settings.
+The {{site.data.keyword.secrets-manager_short}} instance management API provides control plane operations for managing your Vault Dedicated service instances. These APIs allow you to retrieve instance metadata, manage admin tokens, manage outbound connectivity destinations, and configure instance settings.
 
 ### Authentication
 {: #api-authentication}
@@ -384,17 +384,243 @@ curl -X DELETE \
 
 A successful revocation returns a `204 No Content` status code.
 
-## HashiCorp Vault API
-{: #vault-dedicated-hashicorp-api}
+### Managing destinations from the CLI
+{: #manage-destinations-cli}
+{: cli}
 
-For Vault runtime operations such as secrets management, authentication methods, policies, and secrets engines, use the HashiCorp Vault API and CLI documentation.
+Destinations enable outbound connectivity from your Vault Dedicated instance to a supported {{site.data.keyword.cloud_notm}} Databases instance. For concepts, prerequisites, and limitations, see [Configuring outbound connectivity destinations](/docs/secrets-manager?topic=secrets-manager-vault-dedicated-destinations).
+
+Use the following commands to manage destinations. For all command options, see the [Instance Management CLI reference](/docs/secrets-manager?topic=secrets-manager-secrets-manager-management-cli#secrets-manager-instance-management-destinations-cli).
+
+Create a destination:
+
+```sh
+ibmcloud secrets-manager-instance-management destination-create \
+  --id {instance_id} \
+  --name my-postgres \
+  --type ibm_cloud_database \
+  --crn {database_instance_crn}
+```
+{: pre}
+
+List destinations. To filter the list, add the `--state` option.
+
+```sh
+ibmcloud secrets-manager-instance-management destinations-list --id {instance_id}
+```
+{: pre}
+
+Get the details and state of a destination:
+
+```sh
+ibmcloud secrets-manager-instance-management destination-details \
+  --id {instance_id} \
+  --destination-id {destination_id}
+```
+{: pre}
+
+Update the name or description of a destination:
+
+```sh
+ibmcloud secrets-manager-instance-management destination-update \
+  --id {instance_id} \
+  --destination-id {destination_id} \
+  --name my-postgres-updated
+```
+{: pre}
+
+Delete a destination:
+
+```sh
+ibmcloud secrets-manager-instance-management destination-delete \
+  --id {instance_id} \
+  --destination-id {destination_id}
+```
+{: pre}
+
+### Managing destinations with the API
+{: #manage-destinations-api}
+{: api}
+
+Destinations enable outbound connectivity from your Vault Dedicated instance to a supported {{site.data.keyword.cloud_notm}} Databases instance. For concepts, prerequisites, and limitations, see [Configuring outbound connectivity destinations](/docs/secrets-manager?topic=secrets-manager-vault-dedicated-destinations).
+
+The following table lists the destination operations.
+
+| Operation | Method and path | Success response |
+|---|---|---|
+| Create a destination | `POST /v2/instances/{instance_id}/destinations` | `202 Accepted` |
+| List destinations | `GET /v2/instances/{instance_id}/destinations` | [VERIFY: success status code] |
+| Get a destination | `GET /v2/instances/{instance_id}/destinations/{destination_id}` | [VERIFY: success status code] |
+| Update a destination | `PATCH /v2/instances/{instance_id}/destinations/{destination_id}` | [VERIFY: success status code] |
+| Delete a destination | `DELETE /v2/instances/{instance_id}/destinations/{destination_id}` | `202 Accepted` |
+{: caption="Destination API operations" caption-side="bottom"}
+
+To filter the list of destinations by state, add the `state` query parameter, for example `?state=failed`.
+
+#### Creating a destination
+{: #manage-destinations-api-create}
+
+The request body requires `name`, `type` (`ibm_cloud_database`), and `crn`. The `description` field is optional.
+
+```sh
+curl -X POST \
+  -H "Authorization: Bearer {iam_token}" \
+  -H "Accept: application/json" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "my-postgres",
+    "type": "ibm_cloud_database",
+    "description": "Production PostgreSQL database",
+    "crn": "{database_instance_crn}"
+  }' \
+  "https://{region}.secrets-manager.cloud.ibm.com/v2/instances/{instance_id}/destinations"
+```
+{: pre}
+
+The API returns a `202 Accepted` response and sets the destination state to `not_started` or `provisioning`. Creating a destination is asynchronous. To track progress, get the destination until the state changes to `succeeded` or `failed`.
+
+#### Getting a destination
+{: #manage-destinations-api-get}
+
+```sh
+curl -X GET \
+  -H "Authorization: Bearer {iam_token}" \
+  -H "Accept: application/json" \
+  "https://{region}.secrets-manager.cloud.ibm.com/v2/instances/{instance_id}/destinations/{destination_id}"
+```
+{: pre}
+
+#### Updating a destination
+{: #manage-destinations-api-update}
+
+Only the `name` and `description` fields can be updated. The request body is JSON Merge-Patch content.
+
+```sh
+curl -X PATCH \
+  -H "Authorization: Bearer {iam_token}" \
+  -H "Accept: application/json" \
+  -H "Content-Type: application/merge-patch+json" \
+  -d '{"name": "my-postgres-updated"}' \
+  "https://{region}.secrets-manager.cloud.ibm.com/v2/instances/{instance_id}/destinations/{destination_id}"
+```
+{: pre}
+
+#### Deleting a destination
+{: #manage-destinations-api-delete}
+
+```sh
+curl -X DELETE \
+  -H "Authorization: Bearer {iam_token}" \
+  "https://{region}.secrets-manager.cloud.ibm.com/v2/instances/{instance_id}/destinations/{destination_id}"
+```
+{: pre}
+
+The API returns a `202 Accepted` response and sets the destination state to `deleting`.
+
+### Managing destinations with Terraform
+{: #manage-destinations-terraform}
+{: terraform}
+
+Destinations enable outbound connectivity from your Vault Dedicated instance to a supported {{site.data.keyword.cloud_notm}} Databases instance. For concepts, prerequisites, and limitations, see [Configuring outbound connectivity destinations](/docs/secrets-manager?topic=secrets-manager-vault-dedicated-destinations).
+
+To create, update, and delete a destination, use the `ibm_sm_destination` resource.
+
+```terraform
+resource "ibm_sm_destination" "sm_destination_instance" {
+  instance_id = "bfc50c2e-d66d-4f37-9ccf-9713f8325b39"
+  name        = "my-postgres"
+  type        = "ibm_cloud_database"
+  description = "Production PostgreSQL database"
+  crn         = "<database_instance_crn>"
+}
+```
+{: codeblock}
+
+The `instance_id` and `crn` arguments are immutable. If you change either value, Terraform replaces the destination.
+
+To read a single destination, use the `ibm_sm_destination` data source. To list destinations, use the `ibm_sm_destinations` data source. You can filter the list with the optional `state` argument.
+
+```terraform
+data "ibm_sm_destinations" "sm_destinations" {
+  instance_id = "bfc50c2e-d66d-4f37-9ccf-9713f8325b39"
+  state       = "failed"
+}
+```
+{: codeblock}
+
+For the full list of arguments and attributes, see the Terraform registry documentation for the [`ibm_sm_destination` resource](https://registry.terraform.io/providers/IBM-Cloud/ibm/latest/docs/resources/sm_destination){: external}, the [`ibm_sm_destination` data source](https://registry.terraform.io/providers/IBM-Cloud/ibm/latest/docs/data-sources/sm_destination){: external}, and the [`ibm_sm_destinations` data source](https://registry.terraform.io/providers/IBM-Cloud/ibm/latest/docs/data-sources/sm_destinations){: external}.
+
+
+
+### Working with the HashiCorp Vault API
+{: #vault-dedicated-hashicorp-api}
+{: api}
+
+For Vault runtime operations such as secrets management, authentication methods, policies, and secrets engines, call the HashiCorp Vault API. Use the `vault_api` endpoint from your instance details and an admin token in the `X-Vault-Token` header.
 
 - [HashiCorp Vault API documentation](https://developer.hashicorp.com/vault/api-docs){: external}
+- [Databases secrets engine API](https://developer.hashicorp.com/vault/api-docs/secret/databases){: external}
+
+### Working with the HashiCorp Vault CLI
+{: #vault-dedicated-hashicorp-cli}
+{: cli}
+
+For Vault runtime operations such as secrets management, authentication methods, policies, and secrets engines, use the Vault CLI.
+
 - [Vault CLI reference](https://developer.hashicorp.com/vault/docs/commands){: external}
+- [`vault secrets` command reference](https://developer.hashicorp.com/vault/docs/commands/secrets){: external}
+
+### Working with the HashiCorp Vault Terraform provider
+{: #vault-dedicated-hashicorp-terraform}
+{: terraform}
+
+For Vault runtime operations such as enabling secrets engines and configuring authentication methods, use the HashiCorp Vault Terraform provider.
+
+To authenticate the Vault provider to your instance, generate an admin token with the `ibm_sm_admin_token` resource. Then, pass the token and the `vault_api` endpoint of your instance to the provider by using the `token` and `address` arguments.
+
+```terraform
+data "ibm_sm_instance" "sm_instance" {
+  instance_id = "bfc50c2e-d66d-4f37-9ccf-9713f8325b39"
+}
+
+resource "ibm_sm_admin_token" "sm_admin_token" {
+  instance_id = data.ibm_sm_instance.sm_instance.instance_id
+}
+
+provider "vault" {
+  address = data.ibm_sm_instance.sm_instance.endpoints.0.public.0.vault_api
+  token   = ibm_sm_admin_token.sm_admin_token.token
+}
+```
+{: codeblock}
+
+The admin token is valid for 1 hour. For more information, see [Generating an admin token with Terraform](#generate-admin-token-terraform).
+
+For more information about the provider, see the following topics:
+
+- [Vault provider documentation](https://registry.terraform.io/providers/hashicorp/vault/latest/docs){: external}
+- [`vault_database_secrets_mount` resource](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/resources/database_secrets_mount){: external}
 
 ## Next steps
-{: #vault-dedicated-apis-next-steps}
+{: #vault-dedicated-apis-next-steps-api}
+{: api}
 
 - Review the [HashiCorp Vault API documentation](https://developer.hashicorp.com/vault/api-docs){: external} for secrets management operations
+- Learn about [Vault authentication methods](https://developer.hashicorp.com/vault/docs/auth){: external}
+- Explore [Vault secrets engines](https://developer.hashicorp.com/vault/docs/secrets){: external}
+
+## Next steps
+{: #vault-dedicated-apis-next-steps-cli}
+{: cli}
+
+- Review the [Vault CLI reference](https://developer.hashicorp.com/vault/docs/commands){: external} for secrets management operations
+- Learn about [Vault authentication methods](https://developer.hashicorp.com/vault/docs/auth){: external}
+- Explore [Vault secrets engines](https://developer.hashicorp.com/vault/docs/secrets){: external}
+
+## Next steps
+{: #vault-dedicated-apis-next-steps-terraform}
+{: terraform}
+
+- Review the [Vault provider documentation](https://registry.terraform.io/providers/hashicorp/vault/latest/docs){: external} for the resources that you can manage with Terraform
 - Learn about [Vault authentication methods](https://developer.hashicorp.com/vault/docs/auth){: external}
 - Explore [Vault secrets engines](https://developer.hashicorp.com/vault/docs/secrets){: external}
