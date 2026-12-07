@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-12-01"
+lastupdated: "2026-12-07"
 
 keywords: Vault Dedicated, database credentials engine, Gen2, ICD, IBM Cloud Databases, PostgreSQL, MongoDB, MySQL, Redis, Elasticsearch, dynamic credentials, DB engine
 
@@ -109,18 +109,18 @@ Before you begin, make sure that you have the following:
 
    | Database | Catalog |
    |----------|---------|
-   | PostgreSQL | [Databases for PostgreSQL](https://cloud.ibm.com/catalog/services/databases-for-postgresql){: external} |
-   | MongoDB | [Databases for MongoDB](https://cloud.ibm.com/catalog/services/databases-for-mongodb){: external} |
-   | MySQL | [Databases for MySQL](https://cloud.ibm.com/catalog/services/databases-for-mysql){: external} |
-   | Redis | [Databases for Redis](https://cloud.ibm.com/catalog/services/databases-for-redis){: external} |
-   | Elasticsearch | [Databases for Elasticsearch](https://cloud.ibm.com/catalog/services/databases-for-elasticsearch){: external} |
+   | PostgreSQL | [Databases for PostgreSQL](https://cloud.ibm.com/databases/databases-for-postgresql/create){: external} |
+   | MongoDB | [Databases for MongoDB](https://cloud.ibm.com/catalog/services/databases-for-mongodb/create){: external} |
+   | MySQL | [Databases for MySQL](https://cloud.ibm.com/catalog/services/databases-for-mysql/create){: external} |
+   | Redis | [Databases for Redis](https://cloud.ibm.com/catalog/services/databases-for-redis/create){: external} |
+   | Elasticsearch | [Databases for Elasticsearch](https://cloud.ibm.com/catalog/services/databases-for-elasticsearch/create){: external} |
    {: caption="Supported Gen2 databases" caption-side="bottom"}
 
    Only Gen2 {{site.data.keyword.cloud_notm}} Databases instances are covered in this tutorial.
    {: note}
 
 - A service credential with the Manager role and private endpoints, generated for your database instance. See the User management topic in the documentation for your database. You need the hostname, port, username, and password from this credential.
-- A [service-to-service (S2S) authorization](/docs/account?topic=account-serviceauth){: external} configured with:
+- A [service-to-service (S2S) authorization](/docs/iam?topic=iam-serviceauth){: external} configured with:
   - **Source**: {{site.data.keyword.secrets-manager_short}}
   - **Target**: Your {{site.data.keyword.cloud_notm}} Databases instance
   - **Roles**: Authorization Delegator, Viewer

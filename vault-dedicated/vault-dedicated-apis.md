@@ -62,7 +62,7 @@ subcollection: secrets-manager
 Use the {{site.data.keyword.secrets-manager_full}} instance management API, CLI, or Terraform to manage Vault Dedicated plan instances. For Vault runtime operations, use the HashiCorp Vault API, CLI, or Terraform provider.
 {: shortdesc}
 
-For the interactive API reference with SDK examples, see the [Instance Management API reference](https://{DomainName}/apidocs/secrets-manager-instance-management/secrets-manager-instance-management-v2){: external}.
+For the interactive API reference with SDK examples, see the [Instance Management API reference](https://{DomainName}/docs/apis/secrets-manager-instance-management/secrets-manager-instance-management-v2){: external}.
 {: tip}
 
 ## {{site.data.keyword.secrets-manager_short}} Instance Management API

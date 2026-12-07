@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-11-03"
+lastupdated: "2026-12-07"
 
 keywords: Vault Dedicated, database credentials engine, Gen 1, ICD, IBM Cloud Databases, PostgreSQL, MongoDB, MySQL, Elasticsearch, dynamic credentials, DB engine
 
@@ -87,17 +87,17 @@ Before you begin, make sure that you have the following:
 
    | Database | Catalog |
    |----------|---------|
-   | PostgreSQL | [Databases for PostgreSQL](https://cloud.ibm.com/catalog/services/databases-for-postgresql){: external} |
-   | MongoDB | [Databases for MongoDB](https://cloud.ibm.com/catalog/services/databases-for-mongodb){: external} |
-   | MySQL | [Databases for MySQL](https://cloud.ibm.com/catalog/services/databases-for-mysql){: external} |
-   | Elasticsearch | [Databases for Elasticsearch](https://cloud.ibm.com/catalog/services/databases-for-elasticsearch){: external} |
+   | PostgreSQL | [Databases for PostgreSQL](https://cloud.ibm.com/databases/databases-for-postgresql/create){: external} |
+   | MongoDB | [Databases for MongoDB](https://cloud.ibm.com/catalog/services/databases-for-mongodb/create){: external} |
+   | MySQL | [Databases for MySQL](https://cloud.ibm.com/catalog/services/databases-for-mysql/create){: external} |
+   | Elasticsearch | [Databases for Elasticsearch](https://cloud.ibm.com/catalog/services/databases-for-elasticsearch/create){: external} |
    {: caption="Supported Gen 1 databases" caption-side="bottom"}
 
    Only Gen 1 {{site.data.keyword.cloud_notm}} Databases instances are covered in this tutorial.
    {: note}
 
 - A service credential generated for your database instance. See the User management topic in the documentation for your database. You need the hostname, port, username, password, and Transport Security Layer (TLS) certificate from this credential. For MongoDB, you also need the password of the `admin` user.
-- A [service-to-service (S2S) authorization](/docs/account?topic=account-serviceauth){: external} configured with:
+- A [service-to-service (S2S) authorization](/docs/iam?topic=iam-serviceauth){: external} configured with:
   - **Source**: {{site.data.keyword.secrets-manager_short}}
   - **Target**: Your {{site.data.keyword.cloud_notm}} Databases instance
   - **Roles**: Authorization Delegator, Viewer
