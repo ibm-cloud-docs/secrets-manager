@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-12-01"
+lastupdated: "2026-12-07"
 
 keywords: release notes for Secrets Manager, what's new, enhancements, fixes, improvements, Secrets Manager
 
@@ -64,10 +64,15 @@ Use these release notes to learn about the latest changes to {{site.data.keyword
 
 For the latest changes to the APIs, check out the [{{site.data.keyword.secrets-manager_short}} API change log](/docs/secrets-manager?topic=secrets-manager-api-change-log).
 
+## 07 December 2026
+{: #secrets-manager-dec726}
+{: release-note}
 
+Generate X.509 certificates with HSM keys in Vault Dedicated
+:   You can now generate dynamic X.509 certificates from a private certificate authority (CA) whose private key remains in your Thales Luna Hardware Security Module (HSM). To use this feature, connect your on-premises or customer-managed HSM to your [Vault Dedicated]{: tag-green} instance by creating an HSM destination. Then, create HSM-backed managed keys in Vault, configure the public key infrastructure (PKI) secrets engine, and issue certificates. For more information, see [Generating X.509 certificates with Vault Dedicated HSM keys](/docs/secrets-manager?topic=secrets-manager-vault-dedicated-hsm-destinations).
 
 ## 01 November 2026
-{: #secrets-manager-nov526}
+{: #secrets-manager-nov126}
 {: release-note}
 
 Updated pricing for the Vault Dedicated plan

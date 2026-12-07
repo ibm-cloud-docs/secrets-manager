@@ -449,9 +449,9 @@ The following table lists the destination operations.
 | Operation | Method and path | Success response |
 |---|---|---|
 | Create a destination | `POST /v2/instances/{instance_id}/destinations` | `202 Accepted` |
-| List destinations | `GET /v2/instances/{instance_id}/destinations` | [VERIFY: success status code] |
-| Get a destination | `GET /v2/instances/{instance_id}/destinations/{destination_id}` | [VERIFY: success status code] |
-| Update a destination | `PATCH /v2/instances/{instance_id}/destinations/{destination_id}` | [VERIFY: success status code] |
+| List destinations | `GET /v2/instances/{instance_id}/destinations` | `200 OK` |
+| Get a destination | `GET /v2/instances/{instance_id}/destinations/{destination_id}` | `200 OK` |
+| Update a destination | `PATCH /v2/instances/{instance_id}/destinations/{destination_id}` | `200 OK` |
 | Delete a destination | `DELETE /v2/instances/{instance_id}/destinations/{destination_id}` | `202 Accepted` |
 {: caption="Destination API operations" caption-side="bottom"}
 
@@ -550,7 +550,577 @@ data "ibm_sm_destinations" "sm_destinations" {
 
 For the full list of arguments and attributes, see the Terraform registry documentation for the [`ibm_sm_destination` resource](https://registry.terraform.io/providers/IBM-Cloud/ibm/latest/docs/resources/sm_destination){: external}, the [`ibm_sm_destination` data source](https://registry.terraform.io/providers/IBM-Cloud/ibm/latest/docs/data-sources/sm_destination){: external}, and the [`ibm_sm_destinations` data source](https://registry.terraform.io/providers/IBM-Cloud/ibm/latest/docs/data-sources/sm_destinations){: external}.
 
+### Managing HSM destinations from the CLI
+{: #manage-hsm-destinations-cli}
+{: cli}
 
+An HSM destination connects your Vault Dedicated instance to Thales Luna hardware security module (HSM) appliances over a private network link. An HSM destination has the following sub-resources: paths, server CAs, client certificates, and HA groups. For the complete setup workflow, see [Generating X.509 certificates with Vault Dedicated HSM keys](/docs/secrets-manager?topic=secrets-manager-vault-dedicated-hsm-destinations).
+
+The following table lists the `ibmcloud secrets-manager-instance-management` commands that manage an HSM destination.
+
+| Task | Command |
+|---|---|
+| Create an HSM destination | `hsm-destination-create` |
+| Add a path for an HSM appliance | `hsm-path-create` |
+| Upload a server CA certificate | `hsm-server-ca-create` |
+| Activate a server CA certificate | `hsm-server-ca-update` |
+| Provision the virtual private endpoint for a path | `hsm-path-build` |
+| Reset a failed path | `hsm-path-reset` |
+| Generate a client certificate and CSR | `hsm-client-certificate-create` |
+| Upload and activate the signed client certificate | `hsm-client-certificate-update` |
+| Create an HA group | `hsm-ha-group-create` |
+| Apply the configuration to the Vault cluster | `hsm-destination-apply` |
+| Get the health of an HSM destination | `hsm-destination-health-get` |
+{: caption="HSM destination CLI commands" caption-side="bottom"}
+
+#### Creating an HSM destination
+{: #create-hsm-destination-cli}
+{: cli}
+
+The response contains the `account_id` that you authorize in VPC Private Path Service.
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-destination-create \
+  --instance-id <instance_id> \
+  --name prod-hsm-destination \
+  --description "Primary Thales Luna HSM destination" \
+  --vendor thales_luna
+```
+{: pre}
+
+#### Adding a path for an HSM appliance
+{: #add-path-hsm-appliance-cli}
+{: cli}
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-path-create \
+  --instance-id <instance_id> \
+  --destination-id <destination_id> \
+  --name hsm-node-1 \
+  --description "Primary HSM Node in DC1" \
+  --crn "crn:v1:bluemix:public:is:us-south:a/123456::private-path-service-gateway:0717-xxxx"
+```
+{: codeblock}
+
+#### Uploading a server CA certificate
+{: #upload-server-hsm-cli}
+{: cli}
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-server-ca-create \
+  --instance-id <instance_id> \
+  --destination-id <destination_id> \
+  --path-id <path_id> \
+  --name "hsm1-server-ca" \
+  --certificate "$(cat server-ca.pem)"
+```
+{: codeblock}
+
+#### Uploading a server CA certificate using Windows (Powershell)
+{: #upload-server-hsm-windows-powershell-cli}
+{: cli}
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-server-ca-create `
+  --instance-id <instance_id> `
+  --destination-id <destination_id> `
+  --path-id <path_id> `
+  --name "hsm1-server-ca" `
+  --certificate "$(Get-Content -Path .\server-ca.pem -Raw)"
+```
+{: codeblock}
+
+#### Activating a server CA certificate
+{: #activate-server-hsm-certificate-cli}
+{: cli}
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-server-ca-update \
+  --instance-id <instance_id> \
+  --destination-id <destination_id> \
+  --path-id <path_id> \
+  --id <server_ca_id> \
+  --status active
+```
+{: cloudblock}
+
+#### Provisioning the virtual private endpoint for a path
+{: #provision-virtual-private-endpoint-cli}
+{: cli}
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-path-build \
+  --instance-id <instance_id> \
+  --destination-id <destination_id> \
+  --path-id <path_id>
+```
+{: codeblock}
+
+#### Resetting a failed path
+{: #reset-failed-path-cli}
+{: cli}
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-path-reset \
+  --instance-id <instance_id> \
+  --destination-id <destination_id> \
+  --path-id <path_id>
+```
+{: codeblock}
+
+#### Generating a client certificate and CSR
+{: #generate-client-certificate-cli}
+{: cli}
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-client-certificate-create \
+  --instance-id <instance_id> \
+  --destination-id <destination_id> \
+  --name "sm-hsm-client-cert"
+```
+{: codeblock}
+
+#### Uploading and activating the signed client certificate
+{: #upload-activate-client-certificate-cli}
+{: cli}
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-client-certificate-update \
+  --instance-id <instance_id> \
+  --destination-id <destination_id> \
+  --id <client_cert_id> \
+  --signed-cert "-----BEGIN CERTIFICATE-----\nMIIDXTCCAkWg...\n-----END CERTIFICATE-----" \
+  --status active
+```
+{: codeblock}
+
+#### Creating an HA group
+{: #create-HA-group-cli}
+{: cli}
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-ha-group-create \
+  --instance-id <instance_id> \
+  --destination-id <destination_id> \
+  --name "prod-ha-group" \
+  --group-label "prod_virtual_token" \
+  --group-serial "11323465009866" \
+  --member-serials '["123456", "123457"]'
+```
+{: codeblock}
+
+#### Applying the configuration to the Vault cluster
+{: #apply-configure-vault-cluster-cli}
+{: cli}
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-destination-apply \
+  --instance-id <instance_id> \
+  --id <destination_id>
+```
+{: codeblock}
+
+#### Getting the health of an HSM destination
+{: #generate-health-hsm-destination}
+{: cli}
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-destination-health-get \
+  --instance-id <instance_id> \
+  --id <destination_id>
+```
+{: codeblock}
+
+### Managing HSM destinations with the API
+{: #manage-hsm-destinations-api}
+{: api}
+
+An HSM destination connects your Vault Dedicated instance to Thales Luna hardware security module (HSM) appliances over a private network link. An HSM destination has the following sub-resources: paths, server CAs, client certificates, and HA groups. For the complete setup workflow, see [Generating X.509 certificates with Vault Dedicated HSM keys](/docs/secrets-manager?topic=secrets-manager-vault-dedicated-hsm-destinations).
+
+The following table lists the HSM destination operations. All paths start with `/v2/instances/{instance_id}`.
+
+| Task | Method and path |
+|---|---|
+| Create an HSM destination | `POST /hsm_destinations` |
+| Add a path | `POST /hsm_destinations/{destination_id}/paths` |
+| Upload a server CA certificate | `POST /hsm_destinations/{destination_id}/paths/{path_id}/server_cas` |
+| Activate a server CA certificate | `PATCH /hsm_destinations/{destination_id}/paths/{path_id}/server_cas/{server_ca_id}` |
+| Provision the virtual private endpoint | `POST /hsm_destinations/{destination_id}/paths/{path_id}/build` |
+| Check the health of a path | `POST /hsm_destinations/{destination_id}/paths/{path_id}/health_check` |
+| Reset a failed path | `POST /hsm_destinations/{destination_id}/paths/{path_id}/reset` |
+| Generate a client certificate and CSR | `POST /hsm_destinations/{destination_id}/client_certificates` |
+| Upload and activate the signed client certificate | `PATCH /hsm_destinations/{destination_id}/client_certificates/{client_cert_id}` |
+| Create an HA group | `POST /hsm_destinations/{destination_id}/ha_groups` |
+| Apply the configuration to the Vault cluster | `POST /hsm_destinations/{destination_id}/apply` |
+| Get the health of an HSM destination | `GET /hsm_destinations/{destination_id}/health` |
+{: caption="HSM destination API operations" caption-side="bottom"}
+
+Create, update, build, reset, health check, and apply requests are limited to 5 requests per instance per minute. Get and list requests are limited to 100 requests per instance per minute. The apply operation is asynchronous and returns `202 Accepted`.
+#### Creating an HSM destination
+{: #create-hsm-destination-api}
+{: api}
+
+```sh
+POST /v2/instances/{instance_id}/hsm_destinations HTTP/1.1
+Host: {region}.secrets-manager.cloud.ibm.com
+Authorization: Bearer <IAM_TOKEN>
+Content-Type: application/json
+
+{
+  "name": "prod-hsm-destination",
+  "description": "Primary Thales Luna HSM destination",
+  "vendor": "thales_luna"
+}
+```
+{: codeblock}
+
+#### Adding a path for an HSM appliance
+{: #add-path-hsm-applicance-api}
+{: api}
+
+```sh
+POST /v2/instances/{instance_id}/hsm_destinations/{destination_id}/paths HTTP/1.1
+Host: {region}.secrets-manager.cloud.ibm.com
+Authorization: Bearer <IAM_TOKEN>
+Content-Type: application/json
+
+{
+  "name": "hsm-node-1",
+  "description": "Primary HSM Node in DC1",
+  "crn": "crn:v1:bluemix:public:is:us-south:a/123456::private-path-service-gateway:0717-xxxx"
+}
+```
+{: codeblock}
+
+#### Uploading a server CA certificate
+{: #upload-server-certificate-api}
+{: api}
+
+```sh
+POST /v2/instances/{instance_id}/hsm_destinations/{destination_id}/paths/{path_id}/server_cas HTTP/1.1
+Host: {region}.secrets-manager.cloud.ibm.com
+Authorization: Bearer <IAM_TOKEN>
+Content-Type: application/json
+
+{
+  "name": "hsm1-server-ca",
+  "certificate": "-----BEGIN CERTIFICATE-----\nMIIDXTCCAkWg...\n-----END CERTIFICATE-----"
+}
+```
+{: codeblock}
+
+#### Activating a server CA certificate
+{: #activate-server-certificate-api}
+{: api}
+
+```sh
+PATCH /v2/instances/{instance_id}/hsm_destinations/{destination_id}/paths/{path_id}/server_cas/{server_ca_id} HTTP/1.1
+Host: {region}.secrets-manager.cloud.ibm.com
+Authorization: Bearer <IAM_TOKEN>
+Content-Type: application/merge-patch+json
+
+{
+  "status": "active"
+}
+```
+{: codeblock}
+
+#### Provisioning the virtual private endpoint for a path
+{: #provision-virtual-private-endpoints-api}
+{: api}
+
+```sh
+POST /v2/instances/{instance_id}/hsm_destinations/{destination_id}/paths/{path_id}/build HTTP/1.1
+Host: {region}.secrets-manager.cloud.ibm.com
+Authorization: Bearer <IAM_TOKEN>
+```
+{: codeblock}
+
+#### Resetting a failed path
+{: #reset-failed-path-api}
+{: api}
+
+```sh
+POST /v2/instances/{instance_id}/hsm_destinations/{destination_id}/paths/{path_id}/reset HTTP/1.1
+Host: {region}.secrets-manager.cloud.ibm.com
+Authorization: Bearer <IAM_TOKEN>
+```
+{: codeblock}
+
+#### Generating a client certificate and CSR
+{: #generate-client-certificate-api}
+{: api}
+
+```sh
+POST /v2/instances/{instance_id}/hsm_destinations/{destination_id}/client_certificates HTTP/1.1
+Host: {region}.secrets-manager.cloud.ibm.com
+Authorization: Bearer <IAM_TOKEN>
+Content-Type: application/json
+
+{
+  "name": "sm-hsm-client-cert"
+}
+```
+{: codeblock}
+
+#### Uploading and activating the signed client certificate
+{: #upload-activate-signed-certificate-api}
+{: api}
+
+```sh
+PATCH /v2/instances/{instance_id}/hsm_destinations/{destination_id}/client_certificates/{client_cert_id} HTTP/1.1
+Host: {region}.secrets-manager.cloud.ibm.com
+Authorization: Bearer <IAM_TOKEN>
+Content-Type: application/merge-patch+json
+
+{
+  "signed_cert": "-----BEGIN CERTIFICATE-----\nMIIDXTCCAkWg...\n-----END CERTIFICATE-----",
+  "status": "active"
+}
+```
+{: codeblock}
+
+#### Creating an HA group
+{: #create-ha-group-api}
+{: api}
+
+```sh
+POST /v2/instances/{instance_id}/hsm_destinations/{destination_id}/ha_groups HTTP/1.1
+Host: {region}.secrets-manager.cloud.ibm.com
+Authorization: Bearer <IAM_TOKEN>
+Content-Type: application/json
+
+{
+  "name": "prod-ha-group",
+  "group_label": "prod_virtual_token",
+  "group_serial": "11323465009866",
+  "member_serials": [
+    "123456",
+    "123457"
+  ]
+}
+```
+{: codeblock}
+
+#### Applying the configuration to the Vault cluster
+{: #apply-configuration-vault-cluster-api}
+{: api}
+
+```sh
+POST /v2/instances/{instance_id}/hsm_destinations/{destination_id}/apply HTTP/1.1
+Host: {region}.secrets-manager.cloud.ibm.com
+Authorization: Bearer <IAM_TOKEN>
+```
+{: codeblock}
+
+#### Getting the health of an HSM destination
+{: #get-health-hsm-destination-api}
+{: api}
+
+```sh
+GET /v2/instances/{instance_id}/hsm_destinations/{destination_id}/health HTTP/1.1
+Host: {region}.secrets-manager.cloud.ibm.com
+Authorization: Bearer <IAM_TOKEN>
+```
+{: codeblock}
+
+### Managing HSM destinations with Terraform
+{: #manage-hsm-destinations-terraform}
+{: terraform}
+
+An HSM destination connects your Vault Dedicated instance to Thales Luna hardware security module (HSM) appliances over a private network link. An HSM destination has the following sub-resources: paths, server CAs, client certificates, and HA groups. For the complete setup workflow, see [Generating X.509 certificates with Vault Dedicated HSM keys](/docs/secrets-manager?topic=secrets-manager-vault-dedicated-hsm-destinations).
+
+The following table lists the Terraform resources and data sources that manage an HSM destination.
+
+| Task | Terraform resource or data source |
+|---|---|
+| Create an HSM destination | `ibm_sm_hsm_destination` |
+| Add a path | `ibm_sm_hsm_path` |
+| Upload and activate a server CA certificate | `ibm_sm_hsm_server_ca` |
+| Provision the virtual private endpoint | `ibm_sm_hsm_path_build` |
+| Reset a failed path | `ibm_sm_hsm_path_reset` |
+| Generate, upload, and activate a client certificate | `ibm_sm_hsm_client_certificate` |
+| Create an HA group | `ibm_sm_hsm_ha_group` |
+| Apply the configuration to the Vault cluster | `ibm_sm_hsm_destination_apply` |
+| Get the health of an HSM destination | `ibm_sm_hsm_destination_health` (data source) |
+{: caption="HSM destination Terraform resources" caption-side="bottom"}
+
+#### Creating an HSM destination
+{: #create-hsm-destination-terraform}
+{: terraform}
+
+```terraform
+resource "ibm_sm_hsm_destination" "sm_hsm_destination" {
+  instance_id = "<instance_id>"
+  name        = "prod-hsm-destination"
+  description = "Primary Thales Luna HSM destination"
+  vendor      = "thales_luna"
+}
+```
+{: codeblock}
+
+#### Adding a path for an HSM appliance
+{: #add-path-hsm-application-terraform}
+{: terraform}
+
+```terraform
+resource "ibm_sm_hsm_path" "sm_hsm_path" {
+  instance_id    = "<instance_id>"
+  destination_id = "<destination_id>"
+  name           = "hsm-node-1"
+  description    = "Primary HSM Node in DC1"
+  crn            = "crn:v1:bluemix:public:is:us-south:a/123456::private-path-service-gateway:0717-xxxx"
+}
+```
+{: codeblock}
+
+#### Uploading a server CA certificate
+{: #upload-server-certficate-terraforn}
+{: terraform}
+
+```terraform
+resource "ibm_sm_hsm_server_ca" "hsm_server_ca" {
+  instance_id    = "<instance_id>"
+  destination_id = "<destination_id>"
+  path_id        = "<path_id>"
+  name           = "hsm1-server-ca"
+
+  certificate = <<-EOT
+    -----BEGIN CERTIFICATE-----
+    MIIDXTCCAkWg...
+    -----END CERTIFICATE-----
+  EOT
+}
+```
+{: codeblock}
+
+#### Activating a server CA certificate
+{: #activate-server-certificate-terraform}
+{: terraform}
+
+```terraform
+resource "ibm_sm_hsm_server_ca" "hsm_server_ca" {
+  instance_id    = "<instance_id>"
+  destination_id = "<destination_id>"
+  path_id        = "<path_id>"
+  name           = "hsm1-server-ca"
+
+  certificate = <<-EOT
+    -----BEGIN CERTIFICATE-----
+    MIIDXTCCAkWg...
+    -----END CERTIFICATE-----
+  EOT
+
+  status = "active"
+}
+```
+{: codeblock}
+
+#### Provisioning the virtual private endpoint for a path
+{: #provision-virtual-private-endpoint-terraform}
+{: terraform}
+
+```terraform
+resource "ibm_sm_hsm_path_build" "sm_hsm_path_build" {
+  instance_id    = "<instance_id>"
+  destination_id = "<destination_id>"
+  path_id        = "<path_id>"
+}
+```
+{: codeblock}
+
+#### Resetting a failed path
+{: #reset-failed-path-terraform}
+{: terraform}
+
+```terraform
+resource "ibm_sm_hsm_path_reset" "path_reset" {
+  instance_id    = "<instance_id>"
+  destination_id = "<destination_id>"
+  path_id        = "<path_id>"
+}
+```
+{: codeblock}
+
+#### Generating a client certificate and CSR
+{: #generate-client-certification-terraform}
+{: terraform}
+
+```terraform
+resource "ibm_sm_hsm_client_certificate" "sm_hsm_client_cert" {
+  instance_id    = "<instance_id>"
+  destination_id = "<destination_id>"
+  name           = "sm-hsm-client-cert"
+}
+```
+{: codeblock}
+
+#### Uploading and activating the signed client certificate
+{: #upload-activate-client-certificate-terraform}
+{: terraform}
+
+```terraform
+resource "ibm_sm_hsm_client_certificate" "sm_hsm_client_cert" {
+  instance_id    = var.instance_id
+  destination_id = ibm_sm_hsm_destination.sm_hsm_destination.destination_id
+  name           = "sm-hsm-client-cert"
+}
+
+output "client_cert_csr" {
+  value = ibm_sm_hsm_client_certificate.sm_hsm_client_cert.csr
+}
+
+output "client_cert_id" {
+  value = ibm_sm_hsm_client_certificate.sm_hsm_client_cert.cert_id
+}
+
+# Keep the client certificate resource above in the config; removing it makes
+# Terraform destroy the certificate. The activation only PATCHes signed_cert +
+# status=active on it.
+resource "ibm_sm_hsm_client_certificate_activation" "activate" {
+  instance_id    = var.instance_id
+  destination_id = ibm_sm_hsm_destination.sm_hsm_destination.destination_id
+  cert_id        = ibm_sm_hsm_client_certificate.sm_hsm_client_cert.cert_id
+  signed_cert    = <<-EOT
+    -----BEGIN CERTIFICATE-----
+    MIIDXTCCAkWg...
+    -----END CERTIFICATE-----
+  EOT
+}
+```
+{: codeblock}
+
+#### Creating an HA group
+{: #create-ha-group-terraform}
+{: terraform}
+
+```terraform
+resource "ibm_sm_hsm_ha_group" "sm_hsm_ha_group" {
+  instance_id    = "<instance_id>"
+  destination_id = "<destination_id>"
+  name           = "prod-ha-group"
+  group_label    = "prod_virtual_token"
+  group_serial   = "<group_serial>"
+
+  member_serials = [
+    "<serial_1>",
+    "<serial_2>"
+  ]
+}
+```
+{: codeblock}
+
+#### Applying the configuration to the Vault cluster
+{: #apply-configuration-vault-cluster-terraform}
+{: terraform}
+
+```terraform
+resource "ibm_sm_hsm_destination_apply" "destination_apply" {
+  instance_id    = "<instance_id>"
+  destination_id = "<destination_id>"
+}
+```
+{: codeblock}
 
 ### Working with the HashiCorp Vault API
 {: #vault-dedicated-hashicorp-api}

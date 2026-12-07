@@ -88,7 +88,7 @@ The following table lists the destination types that Vault Dedicated supports:
 | `ibm_cloud_database` | Private network link to an {{site.data.keyword.cloud_notm}} Databases instance with private endpoints enabled. |
 {: caption="Supported destination types" caption-side="bottom"}
 
-
+Hardware security module (HSM) destinations are a separate resource. They connect Vault Dedicated to Thales Luna HSM appliances. For the CLI, API, and Terraform operations, see the [Instance Management API reference](/docs/secrets-manager?topic=secrets-manager-vault-dedicated-apis). For the complete setup workflow, see [Generating X.509 certificates with Vault Dedicated HSM keys](/docs/secrets-manager?topic=secrets-manager-vault-dedicated-hsm-destinations).
 
 After the destination state is `succeeded`, you can configure the Databases secrets engine. See [Working with the Databases secrets engine](/docs/secrets-manager?topic=secrets-manager-vault-dedicated-db-engine). For end-to-end examples that create a destination in the console, see [Configuring the database credentials engine with {{site.data.keyword.cloud_notm}} Databases Gen2](/docs/secrets-manager?topic=secrets-manager-tutorial-db-credentials-engine-icd-gen2).
 
@@ -117,6 +117,9 @@ Create a destination to establish a private network link between your Vault Dedi
 - Quota: Maximum 20 destinations per instance.
 
 Creating a destination is asynchronous. The destination state is set to `not_started` or `provisioning`. Check the destination status until the state changes to `succeeded` or `failed`.
+
+The apply operation runs asynchronously and returns `202 Accepted`. Wait for the operation to finish before continuing.
+{: note}
 
 ### Creating a destination in the UI
 {: #vault-dedicated-destinations-create-ui}
