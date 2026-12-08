@@ -58,7 +58,8 @@ subcollection: secrets-manager
 # Storing key-value secrets
 {: #key-value}
 
-You can use {{site.data.keyword.secrets-manager_full}} to store and manage key-value secrets, including complex JSON documents, that are used to access protected systems that are inside or outside of IBM Cloud. {: shortdesc}
+Store and manage key-value secrets in {{site.data.keyword.secrets-manager_full}}, including JSON documents used to securely access protected systems inside or outside of {{site.data.keyword.cloud_notm}}.
+{: shortdesc}
 
 A key-value secret is a type of application secret that can be used to hold sensitive data that is structured as a JSON object. After you create the secret, you can use it to connect your application to a protected resource, such as a database or a third-party app. Your secret is stored securely in your dedicated {{site.data.keyword.secrets-manager_short}} service instance, where you can centrally manage its lifecycle.
 

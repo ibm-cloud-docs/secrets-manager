@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-08-31"
+lastupdated: "2026-12-08"
 
 keywords: Vault CLI, use Secrets Manager with Vault CLI, CLI commands, create secret with CLI, log in to Vault
 
@@ -58,7 +58,7 @@ subcollection: secrets-manager
 # Vault CLI commands
 {: #vault-cli}
 
-You can use the HashiCorp Vault command-line interface (CLI) to interact with {{site.data.keyword.secrets-manager_full}}.
+Use the HashiCorp Vault command-line interface (CLI) to interact with {{site.data.keyword.secrets-manager_full}} and run secret engine and lifecycle operations.
 {: shortdesc}
 
 {{site.data.keyword.secrets-manager_short}} uses HashiCorp Vault with added support for IBM Cloud IAM `auth` method and a set of secret engines to support operations in {{site.data.keyword.secrets-manager_short}} for various secret types.
@@ -1357,7 +1357,7 @@ The command to manually rotate a `username_password` secret with a service-gener
     "last_update_date": "2020-10-22T16:25:55Z",
     "name": "new-username-password",
     "secret_data": {
-        "password": "TYRodi/HX7s095UpQ38)L1z(t4\u003ccG6!2",
+        "password": "<password>",
         "username": "my-username"
     },
     "secret_type": "USERNAME_PASSWORD",

@@ -69,7 +69,7 @@ subcollection: secrets-manager
 
 **Plan availability**: [Trial and Standard]{: tag-blue} plans only.
 
-In this tutorial, you learn how to use {{site.data.keyword.secrets-manager_full}} to create and lease an IAM credential that can be used to access a bucket in Cloud Object Storage.
+In this tutorial, learn how to create and lease dynamic IAM credentials in {{site.data.keyword.secrets-manager_full}} to securely access a Cloud Object Storage bucket.
 {: shortdesc}
 
 As an enterprise developer, you might be looking for ways to improve the security of your application secrets. When it comes to managing API keys, you want the ability to create your credentials dynamically so that they exist only when you need them to. You also want to lease an API key to someone else on your team and ensure that it is automatically revoked after a time duration that you specify.

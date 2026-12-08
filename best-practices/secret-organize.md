@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-08-28"
+lastupdated: "2026-12-08"
 
 keywords: secrets management best practice, managing secrets, secrets strategy, secrets best practices, organizing secrets, assigning access to secrets
 
@@ -59,7 +59,7 @@ subcollection: secrets-manager
 # Best practices for organizing secrets and assigning access
 {: #best-practices-organize-secrets}
 
-With {{site.data.keyword.secrets-manager_full}}, you can design a strategy for organizing and assigning access to your secrets and sensitive data. Review the following suggested guidelines for implementing best practices around your secrets management.
+Review best practices for organizing secrets and assigning access in {{site.data.keyword.secrets-manager_full}} to design a strategy for your sensitive data and secrets management.
 {: shortdesc}
 
 ## Limit Access to Your Secrets

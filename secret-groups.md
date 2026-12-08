@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-05-11"
+lastupdated: "2026-12-08"
 
 keywords: secret groups, assign secret access, iam roles, secrets policies, organize secrets
 
@@ -58,7 +58,7 @@ subcollection: secrets-manager
 # Organizing your secrets
 {: #secret-groups}
 
-When you work with {{site.data.keyword.secrets-manager_full}}, you can create groups to organize your secrets and control who on your team has access to them. Then, if you don't need them anymore, you can delete the groups.
+Create secret groups in {{site.data.keyword.secrets-manager_full}} to organize your secrets, control team access, and delete groups when they are no longer needed.
 {: shortdesc}
 
 Similar to the way that [resource groups](#x2161955){: term} help to ensure correct policy enforcement at the platform level, you can create secret groups at the instance level to organize secrets.

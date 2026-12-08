@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-09-22"
+lastupdated: "2026-12-08"
 
 keywords: rotate, manually rotate, renew, import, reorder, manual rotation
 
@@ -58,7 +58,7 @@ subcollection: secrets-manager
 # Manually rotating secrets
 {: #manual-rotation}
 
-With {{site.data.keyword.secrets-manager_full}}, you can manually create new versions of a secret.
+Manually rotate secrets in {{site.data.keyword.secrets-manager_full}} to create new secret versions and protect resources according to secrets management best practices.
 {: shortdesc}
 
 When you rotate a secret in your service instance, you create a new version of its value. Rotating your credentials limits how long a protected resource can be accessed by a single secret, which can protect your business against the risks that are associated with compromised credentials. Rotate your secrets regularly, for example every 30 or 60 days, so that you're always meeting best practices around secrets management.

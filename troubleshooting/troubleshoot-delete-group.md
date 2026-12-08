@@ -1,8 +1,8 @@
 ---
 
 copyright:
-  years: 2020, 2023
-lastupdated: "2023-03-01"
+  years: 2020, 2026
+lastupdated: "2026-12-08"
 
 keywords: can't delete secret group, unable to delete secret group
 
@@ -62,7 +62,7 @@ content-type: troubleshoot
 {: #troubleshoot-secret-group}
 {: troubleshoot}
 
-You try to use {{site.data.keyword.secrets-manager_full}} to delete a secret group, but you're unable to complete the action.
+Troubleshoot issues in {{site.data.keyword.secrets-manager_full}} when you cannot delete a secret group because secrets or dependencies remain assigned to it.
 {: shortdesc}
 
 
@@ -82,5 +82,3 @@ To delete a secret group, delete all the secrets that are associated with it and
 {: tsResolve}
 
 To learn more about secret groups, check out [Organizing your secrets](/docs/secrets-manager?topic=secrets-manager-secret-groups).
-
-

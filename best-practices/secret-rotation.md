@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-08-31"
+lastupdated: "2026-12-08"
 
 keywords: secrets management best practice, rotating secrets, secret rotation, locking secrets, automatic rotation
 
@@ -61,7 +61,7 @@ subcollection: secrets-manager
 
 **Plan availability**: [Trial and Standard]{: tag-blue} plans only.
 
-With {{site.data.keyword.secrets-manager_full}}, you can design a strategy for rotating your secrets and sensitive data. Review the following suggested guidelines for implementing best practices around your secrets management.
+Review best practices for rotating and locking secrets in {{site.data.keyword.secrets-manager_full}} to design a strategy for protecting your sensitive data and secrets management.
 {: shortdesc}
 
 

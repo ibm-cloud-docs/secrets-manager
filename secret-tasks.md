@@ -2,7 +2,7 @@
 
 copyright:
   years: 2025
-lastupdated: "2026-09-01"
+lastupdated: "2026-12-08"
 
 keywords: Secrets Manager custom credentials, secret tasks
 
@@ -15,7 +15,7 @@ subcollection: secrets-manager
 # Secret tasks
 {: #secret-tasks}
 
-{{site.data.keyword.secrets-manager_full}} uses secret tasks to trigger and manage the life-cycle of asynchronous secret types. An asynchronous secret type is created in an initial `pre-activation` state, and a new execution task is automatically created to track the external creation of the secret credentials. Once the external process is completed it updates the secret task with the new credentials and {{site.data.keyword.secrets-manager_short}} updates this secret state to become `active`. You can list secret tasks, get their details and delete them.
+Manage asynchronous secret types with secret tasks in {{site.data.keyword.secrets-manager_full}} to trigger, track, and update credentials throughout their lifecycle. An asynchronous secret type is created in an initial `pre-activation` state, and an execution task tracks external credential creation until the secret becomes `active`. You can list secret tasks, view details, and delete them.
 {: shortdesc}
 
 The Custom credentials secret type uses secret tasks to trigger the asynchronous execution of credentials providers implemented as  {{site.data.keyword.codeenginefull}} jobs. Each task is mapped to a job run with the task ID set as the job run name.

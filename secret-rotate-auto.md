@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-10-20"
+lastupdated: "2026-12-08"
 
 keywords: automatically rotate, automatic rotation, set rotation policy
 
@@ -58,7 +58,7 @@ subcollection: secrets-manager
 # Automatically rotating secrets
 {: #automatic-rotation}
 
-You can schedule automatic rotation for secrets by using {{site.data.keyword.secrets-manager_full}}.
+Schedule automatic rotation for secrets in {{site.data.keyword.secrets-manager_full}} at regular intervals to reduce security risks and ensure credentials never expire.
 {: shortdesc}
 
 When you rotate a secret in your service instance, you create a new version of its value. By scheduling automatic rotation of your secrets at regular intervals, you can reduce the likelihood of compromise and ensure that your credentials never expire.

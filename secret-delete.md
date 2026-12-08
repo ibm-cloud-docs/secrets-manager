@@ -1,8 +1,8 @@
 ---
 
 copyright:
-  years: 2020, 2025
-lastupdated: "2025-09-17"
+  years: 2020, 2026
+lastupdated: "2026-12-08"
 
 keywords: delete secret, remove secret, destroy secret
 
@@ -55,10 +55,10 @@ subcollection: secrets-manager
 {:unity: .ph data-hd-programlang='unity'}
 {:release-note: data-hd-content-type='release-note'}
 
-# Deleting secrets
+# Deleting secrets from a Secrets Manager instance
 {: #delete-secrets}
 
-You can use {{site.data.keyword.secrets-manager_full}} to delete a secret and its contents.
+Delete secrets and their contents by using {{site.data.keyword.secrets-manager_full}} through the console or CLI to safely manage your secrets management lifecycle.
 {: shortdesc}
 
 ## Before you begin

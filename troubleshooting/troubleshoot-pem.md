@@ -1,8 +1,8 @@
 ---
 
 copyright:
-  years: 2020, 2023
-lastupdated: "2023-03-01"
+  years: 2020, 2026
+lastupdated: "2026-12-08"
 
 keywords: import certificates doesn't work, can't import certificate, convert crt to pem, convert cer to pem, convert der to pem, convert certificate file to pem
 
@@ -62,7 +62,7 @@ content-type: troubleshoot
 {: #troubleshoot-pem}
 {: troubleshoot}
 
-You try to use {{site.data.keyword.secrets-manager_full}} to import an SSL/TLS certificate, but you're unable to complete the action.
+Troubleshoot issues when importing an SSL/TLS certificate into {{site.data.keyword.secrets-manager_full}} to resolve file formatting, encoding, and certificate validation errors.
 {: shortdesc}
 
 
@@ -123,9 +123,3 @@ To resolve the issue, ensure that your certificate file is in the supported form
     awk 'NF {sub(/\r/, ""); printf "%s\\n",$0;}' cert.pem
     ```
     {: pre}
-
-
-
-
-
-

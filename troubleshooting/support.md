@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-05-10"
+lastupdated: "2026-12-08"
 
 keywords: get help, getting help, getting support
 
@@ -60,7 +60,7 @@ subcollection: secrets-manager
 {: #getting-help}
 
 
-If you have problems or questions when using {{site.data.keyword.secrets-manager_full}}, you can go directly to the [{{site.data.keyword.cloud_notm}} Support page](https://{DomainName}/unifiedsupport/supportcenter) to review featured FAQs, view cloud status, or post questions on Stack Overflow. You can also open a support case.
+If you have questions or need help with {{site.data.keyword.secrets-manager_full}}, visit the [{{site.data.keyword.cloud_notm}} Support page](https://{DomainName}/unifiedsupport/supportcenter) to review FAQs, check cloud status, post on Stack Overflow, or open a support case.
 {: shortdesc}
 
 * You can check the status of the {{site.data.keyword.cloud_notm}} platform and resources by going to the [Status page](https://cloud.ibm.com/status){: external}.

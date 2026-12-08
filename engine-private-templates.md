@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-04-22"
+lastupdated: "2026-12-08"
 
 keywords: certificate parameters, certificate templates
 
@@ -58,7 +58,7 @@ subcollection: secrets-manager
 # Adding certificate templates
 {: #certificate-templates}
 
-A certificate template helps you to define the parameters to apply to the private certificates that you create in your {{site.data.keyword.secrets-manager_full}} service instance. By using a certificate template, you can include parameters to control certificate common names, alternate names, the key uses that they are valid for, and more.
+Use certificate templates in {{site.data.keyword.secrets-manager_full}} to define parameters for private certificates, including common names, alternate names, and valid key uses.
 {: shortdesc}
 
 You can define up to 10 certificate templates per instance. To view a list of templates that are available for a specific certificate authority, go to the **Secrets engines > Private certificates** page in the {{site.data.keyword.secrets-manager_short}} UI.

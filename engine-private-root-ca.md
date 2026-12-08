@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-08-07"
+lastupdated: "2026-12-08"
 
 keywords: root certificate authority, root CA, internal signing, external signing
 
@@ -58,7 +58,7 @@ subcollection: secrets-manager
 # Creating root certificate authorities
 {: #root-certificate-authorities}
 
-With {{site.data.keyword.secrets-manager_full}}, you can build and manage your own public key infrastructure (PKI) system by creating root and intermediate certificate authorities (CA).
+Create root and intermediate certificate authorities (CAs) in {{site.data.keyword.secrets-manager_full}} to build and manage your own public key infrastructure (PKI) system.
 {: shortdesc}
 
 A certificate authority (CA) is the entity that signs and issues your SSL/TLS certificates. If you're looking for the ability to quickly generate a self-signed certificate, you can use {{site.data.keyword.secrets-manager_short}} to create an internally signed root CA. You can use this CA as the trust anchor for a certificates chain. After you create a root CA for your instance, you can use it to sign a lower-level or subordinate CA, for example other intermediate Certificate Authorities that you create in the service.

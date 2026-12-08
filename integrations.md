@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-09-01"
+lastupdated: "2026-12-08"
 
 keywords: Secrets Manager integrations, enable integration, create authorization, service to service, grant access between services, using Secrets Manager with other services, authorize Secrets Manager
 
@@ -58,7 +58,7 @@ subcollection: secrets-manager
 # Integrations for {{site.data.keyword.secrets-manager_short}}
 {: #integrations}
 
-With {{site.data.keyword.secrets-manager_full}}, you can save time with platform integrations that help you to dynamically create and retrieve secrets while you work with supported {{site.data.keyword.cloud_notm}} services.
+Integrate {{site.data.keyword.secrets-manager_full}} with supported {{site.data.keyword.cloud_notm}} services to dynamically create, retrieve, and manage secrets across your cloud platform.
 {: shortdesc}
 
 ## Available integrations
