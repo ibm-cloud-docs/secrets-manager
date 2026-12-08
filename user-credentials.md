@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-04-22"
+lastupdated: "2026-12-08"
 
 keywords: username, password, user credentials, store password
 
@@ -58,7 +58,7 @@ subcollection: secrets-manager
 # Storing user credentials
 {: #user-credentials}
 
-You can use {{site.data.keyword.secrets-manager_full}} to store a username and password that you can use to log in to and access a protected service inside or outside of {{site.data.keyword.cloud_notm}}.
+Store user credentials, including usernames and passwords, in {{site.data.keyword.secrets-manager_full}} to securely log in to and access protected services inside or outside {{site.data.keyword.cloud_notm}}.
 {: shortdesc}
 
 User credentials consist of username and password values that you can use to log in to or access an external service or application. Your secret is stored securely in your dedicated {{site.data.keyword.secrets-manager_short}} service instance. In the instance, you can centrally manage its lifecycle, and control the secret's lifespan by setting an expiration date, automatic rotation policies, and more.

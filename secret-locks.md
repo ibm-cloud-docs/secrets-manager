@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-09-01"
+lastupdated: "2026-12-08"
 
 keywords: secret locks, lock secret, prevent deletion, prevent rotation, unlock secret, create lock, delete lock
 
@@ -55,12 +55,12 @@ subcollection: secrets-manager
 {:unity: .ph data-hd-programlang='unity'}
 {:release-note: data-hd-content-type='release-note'}
 
-# Locking secrets
+# Creating and managing secret locks in Secrets Manager
 {: #secret-locks}
 
 **Plan availability**: [Trial and Standard]{: tag-blue} plans only.
 
-When you work with {{site.data.keyword.secrets-manager_full}}, you can create locks on your secrets to prevent them from being deleted or modified while they're in use by your applications.
+Create secret locks in {{site.data.keyword.secrets-manager_full}} to prevent your secrets from being deleted or modified while they are in use by your applications.
 {: shortdesc}
 
 By default, an authorized user or application can modify the secrets that you manage in {{site.data.keyword.secrets-manager_short}} at any time. Sometimes, for example during a security audit, you might want to prevent someone on your team from accidentally deleting a secret. Or, if you plan to rotate your secrets regularly, you might be looking for a way to safely deploy the newest version of a secret after a rotation takes place. With locks, you can build automated workflows that help you to:

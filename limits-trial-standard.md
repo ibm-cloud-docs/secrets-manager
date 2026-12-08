@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-09-25"
+lastupdated: "2026-12-08"
 
 keywords: known issues for {{site.data.keyword.secrets-manager_short}}, known limitations for {{site.data.keyword.secrets-manager_short}}, trial and standard plans
 
@@ -58,7 +58,7 @@ subcollection: secrets-manager
 # Known issues and limits for Trial and Standard plans
 {: #known-issues-and-limits}
 
-{{site.data.keyword.secrets-manager_full}} includes the following known issues and limits that might impact your experience.
+Review the known issues and service limits for {{site.data.keyword.secrets-manager_full}} that might impact your experience on Trial and Standard plans.
 {: shortdesc}
 
 ## Known issues

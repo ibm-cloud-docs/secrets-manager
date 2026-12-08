@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-08-31"
+lastupdated: "2026-12-08"
 
 keywords: secrets management, manage secrets, manage credentials, store username and password, add secrets, add credentials, get started with Secrets Manager
 content-type: tutorial
@@ -68,7 +68,7 @@ subcollection: secrets-manager
 
 **Plan availability**: [Trial and Standard]{: tag-blue} plans only.
 
-This tutorial focuses on storing and managing a username and password in {{site.data.keyword.secrets-manager_full}}. With {{site.data.keyword.secrets-manager_short}}, you can create, lease, and centrally manage secrets that are used in {{site.data.keyword.cloud_notm}} services or your custom-built applications. Secrets are stored in a dedicated {{site.data.keyword.secrets-manager_short}} instance, built on HashiCorp Vault.
+Learn how to store and manage a username and password in {{site.data.keyword.secrets-manager_full}} with this tutorial. Discover how to create, lease, and centrally manage secrets for {{site.data.keyword.cloud_notm}} services or custom applications in a dedicated instance built on HashiCorp Vault.
 {: shortdesc}
 
 If you're using the [Vault Dedicated]{: tag-green} plan, this tutorial does not apply to your instance. Instead, see [Setting up your Vault Dedicated instance](/docs/secrets-manager?topic=secrets-manager-setting-up-vault-dedicated-instance).

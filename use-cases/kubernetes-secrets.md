@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-09-01"
+lastupdated: "2026-12-08"
 
 keywords: Kuberetes secrets, External Kubernetes Operator, sync with Kubernetes, deploy to Kubernetes
 
@@ -59,7 +59,7 @@ subcollection: secrets-manager
 # Securing Kubernetes secrets
 {: #use-case-kubernetes-secrets}
 
-You can use {{site.data.keyword.secrets-manager_full}} with {{site.data.keyword.containerfull_notm}} or {{site.data.keyword.openshiftlong_notm}} to manage the application secrets that are stored in your clusters. Check out the following scenario to learn more about this use case.
+Secure and manage Kubernetes cluster application secrets by integrating {{site.data.keyword.secrets-manager_full}} with {{site.data.keyword.containerfull_notm}} or {{site.data.keyword.openshiftlong_notm}}. Explore the following scenario to learn more about this use case.
 {: shortdesc}
 
 ## Scenario: Integrate secrets from {{site.data.keyword.secrets-manager_short}} to your Kubernetes cluster

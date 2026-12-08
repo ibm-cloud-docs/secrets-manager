@@ -1,8 +1,8 @@
 ---
 
 copyright:
-  years: 2024
-lastupdated: "2024-08-12"
+  years: 2026
+lastupdated: "2026-12-08"
 
 keywords: integration, tool integrations, ansible, integrations
 
@@ -58,7 +58,7 @@ subcollection: secrets-manager
 # Integrating with Ansible
 {: #integration-ansible}
 
-Do you store secrets by using Ansible? Migrate to the {{site.data.keyword.secrets-manager_full}} Standard plan to maintain any required secrets before you can migrate your operations to use {{site.data.keyword.secrets-manager_short}}. 
+Integrate Ansible with {{site.data.keyword.secrets-manager_full}} on the Standard plan to store, retrieve, and maintain required secrets as you migrate your operations.
 {: shortdesc}
 
 ## Before you begin 
@@ -195,4 +195,3 @@ ok: [localhost] => {
 {: #integration-ansible-next}
 
 You can run this playbook to look up other secrets from {{site.data.keyword.secrets-manager_short}}.
-

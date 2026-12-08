@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-10-30"
+lastupdated: "2026-12-08"
 
 keywords: Secrets Manager availability, regions, Secrets Manager endpoints, Vault endpoint
 
@@ -59,7 +59,7 @@ subcollection: secrets-manager
 # Regions and endpoints
 {: #endpoints}
 
-Review region and connectivity options for interacting with {{site.data.keyword.secrets-manager_full}}.
+Review supported regions, public and private service endpoints, and connectivity options for interacting with {{site.data.keyword.secrets-manager_full}}.
 {: shortdesc}
 
 ## Supported regions

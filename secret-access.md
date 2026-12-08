@@ -1,8 +1,8 @@
 ---
 
 copyright:
-  years: 2020, 2025
-lastupdated: "2025-09-18"
+  years: 2020, 2026
+lastupdated: "2026-12-08"
 
 keywords: access secret, retrieve secret, read secret, get secret value, get secrets, view secrets, search secrets, read secrets, get secret value
 
@@ -58,7 +58,7 @@ subcollection: secrets-manager
 # Accessing secrets
 {: #access-secrets}
 
-After you store secrets in your {{site.data.keyword.secrets-manager_full}} service instance, you can retrieve their values.
+Access and retrieve secret values from your {{site.data.keyword.secrets-manager_full}} service instance by using the console, CLI, or API.
 {: shortdesc}
 
 ## Before you begin

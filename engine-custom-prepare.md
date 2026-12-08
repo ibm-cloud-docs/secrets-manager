@@ -2,7 +2,7 @@
 
 copyright:
   years: 2025
-lastupdated: "2025-04-28"
+lastupdated: "2026-12-08"
 
 keywords: Secrets Manager custom credentials, Secrets Manager third-party
 
@@ -15,7 +15,8 @@ subcollection: secrets-manager
 # Preparing to create custom credentials
 {: #custom-credentials-prepare}
 
-You can enable your {{site.data.keyword.secrets-manager_short}} service instance to create custom credentials secrets by adding a custom credentials engine configuration.
+Enable your {{site.data.keyword.secrets-manager_full}} service instance to create custom credentials secrets by adding a custom credentials engine configuration.
+{: shortdesc}
 
 In {{site.data.keyword.secrets-manager_short}}, the custom credentials engine configuration acts as the back end for the `custom_credentials` secret type. Custom credentials can represent various types of secrets, implemented by using a credentials provider.
 

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-09-07"
+lastupdated: "2026-12-08"
 
 keywords: secret version history, view versions, secret versions
 
@@ -58,7 +58,7 @@ subcollection: secrets-manager
 # Managing secrets versions
 {: #version-history}
 
-When you rotate a secret in {{site.data.keyword.secrets-manager_full}}, you create a new version of its value. You can use {{site.data.keyword.secrets-manager_full}} to view the version history and update version metadata of secrets. If you accidentally replace or overwrite a secret, you can also restore it to a previous version.
+Rotating a secret in {{site.data.keyword.secrets-manager_full}} creates a new version of its value. You can view version history, update version metadata, and restore previous versions if a secret is replaced or overwritten.
 {: shortdesc}
 
 ## Before you begin

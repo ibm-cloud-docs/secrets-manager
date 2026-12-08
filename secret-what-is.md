@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-10-30"
+lastupdated: "2026-12-08"
 
 keywords: secrets, secret types, supported secrets, static secrets, dynamic secrets,
 
@@ -59,7 +59,7 @@ subcollection: secrets-manager
 # What is a secret?
 {: #what-is-secret}
 
-A secret is a piece of sensitive information. For example, an API key, password, or any type of credential that you might use to access a confidential system.
+Learn about secrets in {{site.data.keyword.secrets-manager_full}}, including sensitive credential types like API keys and passwords used to securely authenticate to protected systems.
 {: shortdesc}
 
 By using secrets, you're able to authenticate to protected resources as you build your applications. For example, when you try to access an external service API, you're asked to provide a unique credential. After you supply your credential, the external service can understand who you are and whether you're authorized to interact with it.

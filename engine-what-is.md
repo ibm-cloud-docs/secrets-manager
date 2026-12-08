@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-11-23"
+lastupdated: "2026-12-08"
 
 keywords: secrets engines, engine configurations, IAM credentials engine, public certificates engine
 
@@ -58,7 +58,7 @@ subcollection: secrets-manager
 # What is a secrets engine?
 {: #secrets-engines}
 
-[Secrets engines](#x9968967){: term} are components in {{site.data.keyword.secrets-manager_full}} that are used to process operations for secrets of different types.
+Learn how [secrets engines](#x9968967){: term} in {{site.data.keyword.secrets-manager_full}} serve as back-end components to process operations and manage different secret types.
 {: shortdesc}
 
 ## Learning about engine configurations

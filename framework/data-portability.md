@@ -2,7 +2,7 @@
 
 copyright:
   years: 2021, 2026
-lastupdated: "2026-11-23"
+lastupdated: "2026-12-08"
 
 keywords:
 
@@ -21,7 +21,7 @@ subcollection: secrets-manager
 
 
 
-Export secrets, secret groups, and configurations from the Trial and Standard plans in {{site.data.keyword.secrets-manager_full}} to your own location, so you can move your data to another provider.
+Export secrets, secret groups, and configurations from {{site.data.keyword.secrets-manager_full}} Trial and Standard plans to your location to move data to another provider.
 {: shortdesc}
 
 [Data Portability](#x2113280){: term} s a set of tools and procedures that you use to export the digital artifacts that you need to implement a similar workload and data processing on a different service provider or on-premises software. It includes procedures for copying and storing your content, along with the related configuration that the service uses to store and process the data, in your own location.

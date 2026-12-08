@@ -1,8 +1,8 @@
 ---
 
 copyright:
-  years: 2020, 2025
-lastupdated: "2025-09-18"
+  years: 2020, 2026
+lastupdated: "2026-12-08"
 
 keywords: update
 
@@ -58,8 +58,7 @@ subcollection: secrets-manager
 # Updating secret metadata
 {: #updating-secret-metadata}
 
-With {{site.data.keyword.secrets-manager_full}}, you can update an existing secret metadata, such as its name or description, custom metadata and expiration date.  
-Note that not all secret types support all options.
+Update secret metadata in {{site.data.keyword.secrets-manager_full}}, including secret names, descriptions, custom metadata, and expiration dates across supported secret types.
 {: shortdesc}
 
 When changing the TTL of an `iam_credentials` or `service_credentials` secret, it will be applied only on the next secret version rotation.

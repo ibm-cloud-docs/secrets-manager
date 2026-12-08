@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-11-10"
+lastupdated: "2026-12-08"
 
 keywords: pricing plan, billing, cost
 
@@ -59,7 +59,7 @@ subcollection: secrets-manager
 # Pricing for {{site.data.keyword.secrets-manager_short}} on {{site.data.keyword.cloud_notm}}
 {: #pricing}
 
-Pricing in IBM Cloud Secrets Manager is based on the number of service instances in an account, and the number of active secrets in each of those instances. The `Trial` plan is free for 30 days. The `Standard` plan is billed monthly.
+Pricing in {{site.data.keyword.secrets-manager_full}} is based on active instances and secrets in an account. The Trial plan is free for 30 days, and the Standard plan is billed monthly.
 {: shortdesc}
 
 For an overview of what each plan includes, see [Comparing {{site.data.keyword.secrets-manager_short}} plans and features](/docs/secrets-manager?topic=secrets-manager-feature-overview).

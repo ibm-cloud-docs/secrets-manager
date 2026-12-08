@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-04-22"
+lastupdated: "2026-12-08"
 
 keywords: arbitrary secrets, arbitrary text, custom secrets
 
@@ -58,7 +58,7 @@ subcollection: secrets-manager
 # Storing arbitrary secrets
 {: #arbitrary-secrets}
 
-You can use {{site.data.keyword.secrets-manager_full}} to store arbitrary secrets that are used to access protected systems that are inside or outside of {{site.data.keyword.cloud_notm}}.
+Store arbitrary secrets in {{site.data.keyword.secrets-manager_full}} to securely access protected systems and resources located inside or outside of {{site.data.keyword.cloud_notm}}.
 {: shortdesc}
 
 An arbitrary secret is a type of application secret that can be used to hold structured or unstructured data, such as a key, configuration file, or any other piece of sensitive information. After you create the secret, you can use it to connect your application to a protected resource, such as a third-party app or database. Your secret is stored securely in your dedicated {{site.data.keyword.secrets-manager_short}} service instance, where you can centrally manage its lifecycle.

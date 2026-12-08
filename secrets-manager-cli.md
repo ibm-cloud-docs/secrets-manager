@@ -61,7 +61,7 @@ content-type: cli-docs
 # {{site.data.keyword.secrets-manager_short}} CLI 
 {: #secrets-manager-cli}
 
-You can use the {{site.data.keyword.secrets-manager_full}} command-line interface (CLI) to manage secrets in your {{site.data.keyword.secrets-manager_short}} instance.
+Use the {{site.data.keyword.secrets-manager_full}} command-line interface (CLI) plug-in to create, configure, and manage secrets in your instance.
 {: shortdesc}
 
 Current version: **`2.0.22`**

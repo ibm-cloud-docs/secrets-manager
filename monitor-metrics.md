@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-09-01"
+lastupdated: "2026-12-08"
 
 keywords: monitoring, metrics, operational metrics
 
@@ -59,7 +59,7 @@ subcollection: secrets-manager
 # Monitoring operational metrics
 {: #operational-metrics}
 
-As a security officer, auditor, or manager, you can use the {{site.data.keyword.mon_full_notm}} service to measure how users and applications interact with {{site.data.keyword.secrets-manager_full}}.
+Monitor and measure how users and applications interact with {{site.data.keyword.secrets-manager_full}} by using the {{site.data.keyword.mon_full_notm}} service. These operational metrics help security officers, auditors, and managers gain visibility into service health and performance.
 {: shortdesc}
 
 {{site.data.keyword.mon_full_notm}} records data on the operations that occur inside of {{site.data.keyword.cloud_notm}}. This service allows you to gain operational visibility into the performance and health of your applications, services, and platforms. You can use its advanced features to monitor and troubleshoot, define alerts based on API response codes, and design custom dashboards.

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-07-09"
+lastupdated: "2026-12-08"
 
 keywords: Service credentials, App ID, App Config, Cloudant, Cloud Object Storage, Event Notifications, Event Streams, ElasticSearch, PostgreSQL, Redis, Valkey, MongoDB
 
@@ -58,7 +58,7 @@ subcollection: secrets-manager
 # Creating service credentials
 {: #service-credentials}
 
-You can use {{site.data.keyword.secrets-manager_full}} to create service credentials that you might use to access an {{site.data.keyword.cloud_notm}} resource that requires authentication.
+Create service credentials in {{site.data.keyword.secrets-manager_full}} to securely access and authenticate with supported {{site.data.keyword.cloud_notm}} resources.
 {: shortdesc}
 
 Service credentials can hold Identity and Access Management issued credentials. The credentials can also be service-specific native credentials such as HMAC keys, a database user ID and password, SASL credentials, or TLS certificates. To learn more about the types of secrets that you can manage by using {{site.data.keyword.secrets-manager_short}}, see [What is a secret?](/docs/secrets-manager?topic=secrets-manager-what-is-secret).

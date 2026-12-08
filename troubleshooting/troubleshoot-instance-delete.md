@@ -1,8 +1,8 @@
 ---
 
 copyright:
-  years: 2020, 2025
-lastupdated: "2025-05-30"
+  years: 2020, 2026
+lastupdated: "2026-12-08"
 
 keywords: instance deleted, trial plan, deprecated
 
@@ -64,7 +64,7 @@ content-type: troubleshoot
 {: support}
 
 
-You try to access your instance of {{site.data.keyword.secrets-manager_full}}, but it was removed from your account.
+Troubleshoot why your {{site.data.keyword.secrets-manager_full}} instance was removed or deleted from your account when you try to access it.
 {: shortdesc}
 
 

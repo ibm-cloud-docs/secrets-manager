@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-10-21"
+lastupdated: "2026-12-08"
 
 keywords: certificate authority, connect certificate authority, set up certificate authority, connect CA, set up CA, connect Let's Encrypt, set up Let's Encrypt, add certificate authority configuration, add CA configuration
 
@@ -58,7 +58,7 @@ subcollection: secrets-manager
 # Connecting third-party certificate authorities
 {: #add-certificate-authority}
 
-With {{site.data.keyword.secrets-manager_full}}, you can connect to a third-party certificate authority by adding a configuration to your instance.
+Connect to a third-party certificate authority (CA) in {{site.data.keyword.secrets-manager_full}} by adding an engine configuration to your instance to order public certificates.
 {: shortdesc}
 
 A certificate authority (CA) is the entity that signs and issues your SSL/TLS certificates. By adding a CA configuration, you can specify the authority that you want to use when you [order public certificates](/docs/secrets-manager?topic=secrets-manager-public-certificates#order-public-certificates) through {{site.data.keyword.secrets-manager_short}}.
