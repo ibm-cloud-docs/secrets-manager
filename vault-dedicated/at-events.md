@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-11-23"
+lastupdated: "2026-12-08"
 
 keywords: activity tracking events for Vault Dedicated, Vault Dedicated events, Secrets Manager Vault Dedicated audit events
 
@@ -85,7 +85,7 @@ The following table lists the regions where Vault Dedicated sends activity track
 You can use {{site.data.keyword.logs_full_notm}} to visualize and alert on events that are generated in your account and routed to an {{site.data.keyword.logs_full_notm}} instance.
 
 ### Launching {{site.data.keyword.logs_full_notm}} from the Observability page
-{: #log-launch-standalone}
+{: #vault-dedicated-log-launch-standalone}
 
 For information on starting the {{site.data.keyword.logs_full_notm}} UI, see [Launching the UI](/docs/cloud-logs?topic=cloud-logs-instance-launch).
 
@@ -99,7 +99,7 @@ You can create views and alerts from all your Vault Dedicated instances, or from
 To target a specific instance, replace `host:secrets-manager` with `app:{INSTANCE_CRN}`.
 
 ### Find all Vault Dedicated actions
-{: #query-all-at}
+{: #vault-dedicated-query-all-at}
 
 Run the following query to find all Vault Dedicated instance management actions.
 
@@ -112,7 +112,7 @@ The action value can be replaced with any other applicable action.
 {: note}
 
 ### Find unauthorized access attempts
-{: #query-specific-at}
+{: #vault-dedicated-query-specific-at}
 
 To see unauthorized access attempts, run the following query in {{site.data.keyword.logs_full_notm}}:
 
@@ -140,11 +140,6 @@ Activity tracking events originating from the Vault **root namespace** are servi
 {: #gen-events}
 
 The following events are generated for Vault Dedicated instance management operations.
-
-### Instance operations events
-{: #at-configuration-instance-operations}
-
-The following table lists the instance operation actions that generate an event:
 
 ### Instance operations events
 {: #at-configuration-instance-operations}

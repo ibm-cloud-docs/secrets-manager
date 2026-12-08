@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-04-22"
+lastupdated: "2026-12-08"
 
 keywords: key:value, key/value, key-value, storing key:value secrets
 
@@ -108,14 +108,14 @@ To create a key-value secret by using the {{site.data.keyword.secrets-manager_sh
 
 ```sh
 ibmcloud secrets-manager secret-create \
-  --secret-name="example-kv-secret" \
-  --secret-description="Description of my key-value secret." \
-  --secret-type="kv" \
-  --secret-group-id="67d025e1-0248-418f-83ba-deb0ebfb9b4a" \
-  --secret-labels='["dev","us-south"]' \
-  --kv-data='{"key1": "val1","key2": "val2"}' \
-  --secret-custom-metadata='{"metadata_custom_key": "metadata_custom_value"}' \
-  --secret-version-custom_metadata='{"custom_version_key": "custom_version_value"}'
+  --secret-name "example-kv-secret" \
+  --secret-description "Description of my key-value secret." \
+  --secret-type "kv" \
+  --secret-group-id "67d025e1-0248-418f-83ba-deb0ebfb9b4a" \
+  --secret-labels '["dev","us-south"]' \
+  --kv-data '{"key1": "val1","key2": "val2"}' \
+  --secret-custom-metadata '{"metadata_custom_key": "metadata_custom_value"}' \
+  --secret-version-custom-metadata '{"custom_version_key": "custom_version_value"}'
 ```
 {: pre}
 

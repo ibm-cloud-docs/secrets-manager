@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-11-10"
+lastupdated: "2026-12-08"
 
 keywords: Secrets Manager availability, regions, Secrets Manager endpoints, endpoint access
 
@@ -97,10 +97,10 @@ After the operation completes, the public endpoint URL is no longer accessible. 
 {: #disable-public-endpoint-cli}
 {: cli}
 
-Run the following command, replacing `<INSTANCE_NAME_OR_ID>` with the name or ID of your {{site.data.keyword.secrets-manager_short}} instance.
+Run the following command, replacing `INSTANCE_NAME_OR_ID` with the name or ID of your {{site.data.keyword.secrets-manager_short}} instance.
 
 ```sh
-ibmcloud resource service-instance-update <INSTANCE_NAME_OR_ID> \
+ibmcloud resource service-instance-update INSTANCE_NAME_OR_ID \
   --service-endpoints private-only
 ```
 {: pre}
@@ -111,7 +111,7 @@ You can update both the pricing plan and endpoint access in a single CLI command
 The update is asynchronous. To check the status of the operation, run:
 
 ```sh
-ibmcloud resource service-instance <INSTANCE_NAME_OR_ID>
+ibmcloud resource service-instance INSTANCE_NAME_OR_ID
 ```
 {: pre}
 
@@ -186,10 +186,10 @@ After you enable a public endpoint, DNS changes can take up to 30 minutes to pro
 {: #enable-public-endpoint-cli}
 {: cli}
 
-Run the following command, replacing `<INSTANCE_NAME_OR_ID>` with the name or ID of your {{site.data.keyword.secrets-manager_short}} instance.
+Run the following command, replacing `INSTANCE_NAME_OR_ID` with the name or ID of your {{site.data.keyword.secrets-manager_short}} instance.
 
 ```sh
-ibmcloud resource service-instance-update <INSTANCE_NAME_OR_ID> \
+ibmcloud resource service-instance-update INSTANCE_NAME_OR_ID \
   --service-endpoints public-and-private
 ```
 {: pre}
@@ -257,7 +257,7 @@ When you update the public endpoint configuration of your instance, keep in mind
 Review the following limitations before managing public endpoint access for your instance.
 
 ### Private Certificate Engine: CRL distribution points in issued certificates
-{: #limitation-crl-urls}
+{: #endpoint-limitation-crl-urls}
 
 When the Private Certificates Engine issues certificates, it embeds certificate revocation list (CRL) distribution point URLs directly into each certificate. These URLs are determined by the instance endpoint at the time that the certificate authority is configured, and they cannot be changed.
 
@@ -267,7 +267,7 @@ If you plan to disable the public endpoint, reconfigure or recreate the certific
 {: tip}
 
 ### Event notification URL fields
-{: #limitation-event-notifications}
+{: #endpoint-limitation-event-notifications}
 
 Event notifications sent by {{site.data.keyword.secrets-manager_short}} include two URL fields: `source_instance_api_private_url` and `source_instance_api_public_url`.
 
