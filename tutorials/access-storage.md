@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-11-23"
+lastupdated: "2026-12-08"
 content-type: tutorial
 services: secrets-manager, cloud-object-storage
 account-plan: paid
@@ -346,7 +346,7 @@ To retrieve an IAM credential from the {{site.data.keyword.cloud_notm}} CLI, you
           "access_groups": [
             "AccessGroupId-e7e1a364-c5b9-4027-b4fe-083454499a20"
           ],
-          "api_key": "<api_key>",
+          "api_key": "$API_KEY",
           "created_by": "iam-ServiceId-222b47ab-b08e-4619-b68f-8014a2c3acb8",
           "creation_date": "2020-12-15T14:31:42Z",
           "crn": "crn:v1:bluemix:public:secrets-manager:us-south:a/a5ebf2570dcaedf18d7ed78e216c263a:f1bc94a6-64aa-4c55-b00f-f6cd70e4b2ce:secret:cb7a2502-8ede-47d6-b5b6-1b7af6b6f563",
@@ -376,7 +376,7 @@ To retrieve an IAM credential from the {{site.data.keyword.cloud_notm}} CLI, you
     Copy the `api_key` value that you generated in the previous step, and set it as an environment variable.
 
     ```sh
-    export API_key="<api_key>"
+    export API_KEY="<api_key>"
     ```
     {: pre}
 

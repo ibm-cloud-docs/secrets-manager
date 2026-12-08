@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-11-10"
+lastupdated: "2026-12-08"
 
 keywords: known issues for {{site.data.keyword.secrets-manager_short}}, known limitations for {{site.data.keyword.secrets-manager_short}}, vault dedicated plan
 
@@ -62,7 +62,7 @@ Review known issues, workarounds, and service limits for the Vault Dedicated pla
 {: shortdesc}
 
 ## Known issues
-{: #issues-and-limitations}
+{: #vault-dedicated-issues-and-limitations}
 
 Review the following known issues that you might encounter as you use {{site.data.keyword.secrets-manager_short}}.
 
@@ -83,7 +83,7 @@ Review the following known issues that you might encounter as you use {{site.dat
 Review the following limitations before managing public endpoint access for your instance.
 
 ### PKI secrets engine: CRL distribution points in issued certificates
-{: #limitation-crl-urls}
+{: #vault-dedicated-limitation-crl-urls}
 
 Customer control to enable or disable public endpoint access after provisioning is not supported. If you require a specific endpoint posture, determine it before configuring any PKI certificate authorities.
 {: note}
@@ -101,7 +101,7 @@ If you plan to disable the public endpoint, reconfigure or recreate the PKI cert
 Consider the following service limits as you use {{site.data.keyword.secrets-manager_short}}.
 
 ### Account limits
-{: #general-limits}
+{: #vault-dedicated-general-limits}
 
 The following limits apply per {{site.data.keyword.cloud_notm}} account.
 
@@ -111,7 +111,7 @@ The following limits apply per {{site.data.keyword.cloud_notm}} account.
 {: caption="Vault Dedicated limits per account" caption-side="bottom"}
 
 ### Instance limits
-{: #instance-limits}
+{: #vault-dedicated-instance-limits}
 
 The following limits apply to Vault Dedicated service instances.
 

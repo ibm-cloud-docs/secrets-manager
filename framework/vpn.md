@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-12-01"
+lastupdated: "2026-12-08"
 
 keywords: isolation for {{site.data.keyword.secrets-manager_short}}, service endpoints for {{site.data.keyword.secrets-manager_short}}, private network for {{site.data.keyword.secrets-manager_short}}, network isolation in {{site.data.keyword.secrets-manager_short}}, non-public routes for {{site.data.keyword.secrets-manager_short}}, private connection for {{site.data.keyword.secrets-manager_short}}, vpn
 
@@ -198,8 +198,8 @@ ibmcloud secrets-manager configuration-create \
     --private-cert-format "pem" \
     --private-cert-private-key-type "rsa" \
     --private-cert-private-key-bits 2048 \
-    --private-cert-distribution-points-encoded true \
-    --private-cert-issuing-certificate-urls-encoded true
+    --private-cert-crl-distribution-points-encoded \
+    --private-cert-issuing-certificate-urls-encoded
 ```
 {: pre}
 
@@ -223,8 +223,8 @@ ibmcloud secrets-manager configuration-create \
     --private-cert-format "pem" \
     --private-cert-private-key-type "rsa" \
     --private-cert-private-key-bits 4096 \
-    --private-cert-distribution-points-encoded true \
-    --private-cert-issuing-certificate-urls-encoded true
+    --private-cert-crl-distribution-points-encoded \
+    --private-cert-issuing-certificate-urls-encoded
 ```
 {: pre}
 
@@ -252,12 +252,12 @@ ibmcloud secrets-manager configuration-create \
     --name "vpn-certificate-template" \
     --private-cert-ca-name "vpn-intermediate-CA" \
     --private-cert-allowed-domains "vpn.ibm.com" \
-    --private-cert-allowed-domains-template false \
-    --private-cert-allow_subdomains true \
-    --private-cert-server-flag true \
-    --private-cert-client-flag true \
-    --private-cert-key-type "rsa" \
-    --private-cert-key-bits 2048 \
+    --private-cert-allowed-domains-template=false \
+    --private-cert-allow-subdomains \
+    --private-cert-server-flag \
+    --private-cert-client-flag \
+    --private-cert-private-key-type "rsa" \
+    --private-cert-private-key-bits 2048 \
     --private-cert-max-ttl "365d"
 ```
 {: pre}

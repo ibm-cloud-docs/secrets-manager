@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-11-23"
+lastupdated: "2026-12-08"
 
 subcollection: secrets-manager
 
@@ -3187,7 +3187,7 @@ ibmcloud secrets-manager configuration-update --name NAME (--configuration-patch
 ibmcloud secrets-manager configuration-update \
     --name configuration-name \
     --config-type public_cert_configuration_dns_cloud_internet_services \
-    --public-cert-cloud-internet-services-apikey 5ipu_ykv0PMp2MhxQnDMn7VzrkSlBwi3BOI8uthi_EXZ \
+    --public-cert-cloud-internet-services-apikey API_KEY \
     --cloud-internet-services-crn crn:v1:bluemix:public:internet-svcs:global:a/128e84fcca45c1224aae525d31ef2b52:009a0357-1460-42b4-b903-10580aba7dd8::
 ```
 {: pre}
@@ -3546,7 +3546,7 @@ The following example shows the format of the ConfigurationPrototype object.
 {
   "config_type" : "public_cert_configuration_dns_cloud_internet_services",
   "name" : "example-cloud-internet-services-config",
-  "cloud_internet_services_apikey" : "<cis_api_key>",
+  "cloud_internet_services_apikey" : "API_KEY",
   "cloud_internet_services_crn" : "crn:v1:bluemix:public:internet-svcs:global:a/128e84fcca45c1224aae525d31ef2b52:009a0357-1460-42b4-b903-10580aba7dd8::"
 }
 ```
