@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-12-07"
+lastupdated: "2026-12-11"
 
 keywords: Vault Dedicated destinations, destination resource, private network link, IBM Cloud Databases private endpoint, Vault Dedicated outbound connectivity, create destination, delete destination, destination lifecycle states, ibm_cloud_database, Vault database secrets engine, ibm_sm_destination, Terraform
 
@@ -70,7 +70,7 @@ Destination resources are control-plane objects. You create and manage them thro
 {: #vault-dedicated-destinations-before-you-begin}
 
 - To create, update, or delete a destination, you must have the IAM **Manager** role on the Vault Dedicated instance.
-- To list or read destinations, you must have the **Manager**, **Writer**, **Reader**, or **SecretsReader** role on the Vault Dedicated instance.
+- To list or read destinations, you must have the **Manager** role on the Vault Dedicated instance.
 - You must create a service-to-service IAM authorization policy with {{site.data.keyword.secrets-manager_short}} as the source and the target {{site.data.keyword.cloud_notm}} Databases instance as the target, granting the **Viewer** and **Authorization Delegator** roles. For instructions, see [Using authorizations to grant access between services](/docs/iam?topic=iam-serviceauth){: external}.
 - The target {{site.data.keyword.cloud_notm}} Databases instance must have private endpoints enabled. Instances with only public endpoints are not supported. If the instance has no private endpoints, the API returns an HTTP 422 error.
 - Have the CRN of the target {{site.data.keyword.cloud_notm}} Databases instance ready.
@@ -282,7 +282,7 @@ ibmcloud secrets-manager-instance-management destinations-list \
 
 To retrieve a destination, send a `GET` request.
 
-Requires the **Manager**, **Writer**, **Reader**, or **SecretsReader** role (`secrets-manager.destination.read`, `secrets-manager.destinations.list`).
+Requires the **Manager** role (`secrets-manager.destination.read`, `secrets-manager.destinations.list`).
 
 ```sh
 GET /v2/instances/{instance_id}/destinations/{destination_id}
