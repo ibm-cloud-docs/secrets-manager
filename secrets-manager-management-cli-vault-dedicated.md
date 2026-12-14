@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-11-02"
+lastupdated: "2026-12-14"
 
 keywords: Secrets Manager CLI, Vault Dedicated, instance management CLI, command line, terminal
 
@@ -64,7 +64,7 @@ content-type: cli-docs
 You can use the {{site.data.keyword.secrets-manager_full}} instance management command-line interface (CLI) to manage your {{site.data.keyword.secrets-manager_short}} Vault Dedicated instance from the command line.
 {: shortdesc}
 
-Current version: **`2.0.7`**
+Current version: **`2.0.11`**
 
 ## Before you begin
 {: #secrets-manager-management-cli-prereq}
@@ -258,14 +258,14 @@ Manage admin tokens.
 Create a Vault admin token (valid for 1 hour). Use only for setup and cluster management, then delete it. Pass --response-wrapping=true to receive a Vault response-wrapped token instead of a plain admin token.
 
 ```sh
-ibmcloud secrets-manager-instance-management admin-token-create --id ID [--response-wrapping=RESPONSE-WRAPPING] [--region REGION] [-j, --jmes-query JMES-QUERY] [--output OUTPUT] [-q, --quiet]
+ibmcloud secrets-manager-instance-management admin-token-create --instance-id INSTANCE-ID [--response-wrapping=RESPONSE-WRAPPING] [--region REGION] [-j, --jmes-query JMES-QUERY] [--output OUTPUT] [-q, --quiet]
 ```
 
 
 #### Command options
 {: #secrets-manager-instance-management-admin-token-create-cli-options}
 
-`--id` (string)
+`--instance-id` (string)
 :   Secrets Manager instance ID. Required.
 
     Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
@@ -279,7 +279,7 @@ ibmcloud secrets-manager-instance-management admin-token-create --id ID [--respo
 Example request
 
 ```sh
-ibmcloud secrets-manager-instance-management admin-token-create --id=fe5c5c27-3e44-474a-9484-55892e12d6d1
+ibmcloud secrets-manager-instance-management admin-token-create --instance-id=fe5c5c27-3e44-474a-9484-55892e12d6d1
 ```
 {: pre}
 
@@ -289,14 +289,14 @@ ibmcloud secrets-manager-instance-management admin-token-create --id=fe5c5c27-3e
 Delete all active Vault admin tokens.
 
 ```sh
-ibmcloud secrets-manager-instance-management admin-tokens-delete --id ID [--region REGION] [-j, --jmes-query JMES-QUERY] [--output OUTPUT] [-q, --quiet]
+ibmcloud secrets-manager-instance-management admin-tokens-delete --instance-id INSTANCE-ID [--region REGION] [-j, --jmes-query JMES-QUERY] [--output OUTPUT] [-q, --quiet]
 ```
 
 
 #### Command options
 {: #secrets-manager-instance-management-admin-tokens-delete-cli-options}
 
-`--id` (string)
+`--instance-id` (string)
 :   Secrets Manager instance ID. Required.
 
     Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
@@ -307,7 +307,7 @@ ibmcloud secrets-manager-instance-management admin-tokens-delete --id ID [--regi
 Example request
 
 ```sh
-ibmcloud secrets-manager-instance-management admin-tokens-delete --id=fe5c5c27-3e44-474a-9484-55892e12d6d1
+ibmcloud secrets-manager-instance-management admin-tokens-delete --instance-id=fe5c5c27-3e44-474a-9484-55892e12d6d1
 ```
 {: pre}
 
@@ -322,14 +322,14 @@ Instance details.
 Get instance details including cluster state, endpoints, and key management service.
 
 ```sh
-ibmcloud secrets-manager-instance-management instance-details --id ID [--region REGION] [-j, --jmes-query JMES-QUERY] [--output OUTPUT] [-q, --quiet]
+ibmcloud secrets-manager-instance-management instance-details --instance-id INSTANCE-ID [--region REGION] [-j, --jmes-query JMES-QUERY] [--output OUTPUT] [-q, --quiet]
 ```
 
 
 #### Command options
 {: #secrets-manager-instance-management-instance-details-cli-options}
 
-`--id` (string)
+`--instance-id` (string)
 :   Secrets Manager instance ID. Required.
 
     Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
@@ -340,7 +340,7 @@ ibmcloud secrets-manager-instance-management instance-details --id ID [--region 
 Example request
 
 ```sh
-ibmcloud secrets-manager-instance-management instance-details --id=fe5c5c27-3e44-474a-9484-55892e12d6d1
+ibmcloud secrets-manager-instance-management instance-details --instance-id=fe5c5c27-3e44-474a-9484-55892e12d6d1
 ```
 {: pre}
 
@@ -366,8 +366,8 @@ Example Instance response
       "vault_ui" : "https://12345678-abcd-1234-abcd-1234567890ab.us-south.secrets-manager.appdomain.cloud/ui"
     },
     "private" : {
-      "vault_api" : "https://private.12345678-abcd-1234-abcd-1234567890ab.us-south.secrets-manager.appdomain.cloud",
-      "vault_ui" : "https://private.12345678-abcd-1234-abcd-1234567890ab.us-south.secrets-manager.appdomain.cloud/ui"
+      "vault_api" : "https://12345678-abcd-1234-abcd-1234567890ab.private.us-south.secrets-manager.appdomain.cloud",
+      "vault_ui" : "https://12345678-abcd-1234-abcd-1234567890ab.private.us-south.secrets-manager.appdomain.cloud/ui"
     }
   },
   "encryption" : {
@@ -413,7 +413,7 @@ ibmcloud secrets-manager-instance-management destinations-list --instance-id INS
 Example request
 
 ```sh
-ibmcloud secrets-manager-instance-management destinations-list --id=fe5c5c27-3e44-474a-9484-55892e12d6d1
+ibmcloud secrets-manager-instance-management destinations-list --instance-id=fe5c5c27-3e44-474a-9484-55892e12d6d1
 ```
 {: pre}
 
@@ -466,7 +466,7 @@ ibmcloud secrets-manager-instance-management destination-create --instance-id IN
 Example request
 
 ```sh
-ibmcloud secrets-manager-instance-management destination-create --id=fe5c5c27-3e44-474a-9484-55892e12d6d1 --name=my-postgres --type=ibm_cloud_database --crn=crn:v1:bluemix:public:databases-for-postgresql:us-south:a/e91c8f42b3d74e1a9c2f05d8b67a3e10:3f8b1c7a-9d42-4e6f-b8a5-2c1d9e7f4b83::
+ibmcloud secrets-manager-instance-management destination-create --instance-id=fe5c5c27-3e44-474a-9484-55892e12d6d1 --destination-name=my-postgres --destination-type=ibm_cloud_database --destination-crn=crn:v1:bluemix:public:databases-for-postgresql:us-south:a/e91c8f42b3d74e1a9c2f05d8b67a3e10:3f8b1c7a-9d42-4e6f-b8a5-2c1d9e7f4b83::
 ```
 {: pre}
 
@@ -499,7 +499,7 @@ ibmcloud secrets-manager-instance-management destination-details --instance-id I
 Example request
 
 ```sh
-ibmcloud secrets-manager-instance-management destination-details --id=fe5c5c27-3e44-474a-9484-55892e12d6d1 --destination-id=ce8aa9a4-8cde-4b63-8156-d4a8b252beeb
+ibmcloud secrets-manager-instance-management destination-details --instance-id=fe5c5c27-3e44-474a-9484-55892e12d6d1 --destination-id=ce8aa9a4-8cde-4b63-8156-d4a8b252beeb
 ```
 {: pre}
 
@@ -547,7 +547,7 @@ ibmcloud secrets-manager-instance-management destination-update --instance-id IN
 Example request
 
 ```sh
-ibmcloud secrets-manager-instance-management destination-update --id=fe5c5c27-3e44-474a-9484-55892e12d6d1 --destination-id=ce8aa9a4-8cde-4b63-8156-d4a8b252beeb --name=my-postgres-updated
+ibmcloud secrets-manager-instance-management destination-update --instance-id=fe5c5c27-3e44-474a-9484-55892e12d6d1 --destination-id=ce8aa9a4-8cde-4b63-8156-d4a8b252beeb --destination-name=my-postgres-updated
 ```
 {: pre}
 
@@ -580,7 +580,1320 @@ ibmcloud secrets-manager-instance-management destination-delete --instance-id IN
 Example request
 
 ```sh
-ibmcloud secrets-manager-instance-management destination-delete --id=fe5c5c27-3e44-474a-9484-55892e12d6d1 --destination-id=ce8aa9a4-8cde-4b63-8156-d4a8b252beeb
+ibmcloud secrets-manager-instance-management destination-delete --instance-id=fe5c5c27-3e44-474a-9484-55892e12d6d1 --destination-id=ce8aa9a4-8cde-4b63-8156-d4a8b252beeb
+```
+{: pre}
+
+## Hsm Destination
+{: #secrets-manager-instance-management-h-sm-destination-cli}
+
+Manage the HSM Destination for an SM instance.
+
+### `ibmcloud secrets-manager-instance-management hsm-destinations`
+{: #secrets-manager-instance-management-cli-hsm-destinations-command}
+
+List all HSM destinations for your Vault Dedicated cluster.
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-destinations --instance-id INSTANCE-ID [--region REGION] [-j, --jmes-query JMES-QUERY] [--output OUTPUT] [-q, --quiet]
+```
+
+
+#### Command options
+{: #secrets-manager-instance-management-hsm-destinations-cli-options}
+
+`--instance-id` (string)
+:   Secrets Manager instance ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+#### Example
+{: #secrets-manager-instance-management-hsm-destinations-examples}
+
+Example request
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-destinations --instance-id=<instance-id>
+```
+{: pre}
+
+### `ibmcloud secrets-manager-instance-management hsm-destination-create`
+{: #secrets-manager-instance-management-cli-hsm-destination-create-command}
+
+Create the HSM destination for your Vault Dedicated cluster.
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-destination-create --instance-id INSTANCE-ID --name NAME --vendor thales_luna [--description DESCRIPTION] [--region REGION] [-j, --jmes-query JMES-QUERY] [--output OUTPUT] [-q, --quiet]
+```
+
+
+#### Command options
+{: #secrets-manager-instance-management-hsm-destination-create-cli-options}
+
+`--instance-id` (string)
+:   Secrets Manager instance ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--name` (string)
+:   Human-readable display name. Required. Required.
+
+    The maximum length is `128` characters. The minimum length is `2` characters. The value must match regular expression `/^[A-Za-z0-9_][A-Za-z0-9_]*(?:_*-*\.*[A-Za-z0-9]*)*[A-Za-z0-9]+$/`.
+
+`--vendor` (string)
+:   HSM vendor. Immutable after creation. Currently only `thales_luna` is accepted. Required.
+
+    Allowable values are: `thales_luna`.
+
+`--description` (string)
+:   Optional description.
+
+    The maximum length is `1024` characters. The minimum length is `0` characters. The value must match regular expression `/^(.*?)$/`.
+
+#### Example
+{: #secrets-manager-instance-management-hsm-destination-create-examples}
+
+Example request
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-destination-create --instance-id=<instance-id> --name=prod-hsm-destination --vendor=thales_luna
+```
+{: pre}
+
+### `ibmcloud secrets-manager-instance-management hsm-destination`
+{: #secrets-manager-instance-management-cli-hsm-destination-command}
+
+Get the HSM destination for your Vault Dedicated cluster.
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-destination --instance-id INSTANCE-ID --destination-id DESTINATION-ID [--region REGION] [-j, --jmes-query JMES-QUERY] [--output OUTPUT] [-q, --quiet]
+```
+
+
+#### Command options
+{: #secrets-manager-instance-management-hsm-destination-cli-options}
+
+`--instance-id` (string)
+:   Secrets Manager instance ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--destination-id` (string)
+:   Destination ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+#### Example
+{: #secrets-manager-instance-management-hsm-destination-examples}
+
+Example request
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-destination --instance-id=<instance-id> --destination-id=<destination-id>
+```
+{: pre}
+
+### `ibmcloud secrets-manager-instance-management hsm-destination-update`
+{: #secrets-manager-instance-management-cli-hsm-destination-update-command}
+
+Update the name or description of the HSM destination.
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-destination-update --instance-id INSTANCE-ID --destination-id DESTINATION-ID (--hsm-destination-patch (HSM-DESTINATION-PATCH | @HSM-DESTINATION-PATCH-FILE) | --name NAME --description DESCRIPTION) [--region REGION] [-j, --jmes-query JMES-QUERY] [--output OUTPUT] [-q, --quiet]
+```
+
+
+#### Command options
+{: #secrets-manager-instance-management-hsm-destination-update-cli-options}
+
+`--instance-id` (string)
+:   Secrets Manager instance ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--destination-id` (string)
+:   Destination ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--hsm-destination-patch` (generic map)
+:   JSON Merge-Patch content for update_instance_hsm_destination. This JSON option can instead be provided by setting individual fields with other options. It is mutually exclusive with those options.
+
+    Provide a JSON string option or specify a JSON file to read from by providing a filepath option that begins with a `@`, for example, `--hsm-destination-patch=@path/to/file.json`.
+
+`--name` (string)
+:   Updated display name for the destination. This option provides a value for a sub-field of the JSON option 'hsm-destination-patch'. It is mutually exclusive with that option.
+
+    The maximum length is `128` characters. The minimum length is `2` characters. The value must match regular expression `/^[A-Za-z0-9_][A-Za-z0-9_]*(?:_*-*\.*[A-Za-z0-9]*)*[A-Za-z0-9]+$/`.
+
+`--description` (string)
+:   Updated description for the destination. Set to empty string to clear. This option provides a value for a sub-field of the JSON option 'hsm-destination-patch'. It is mutually exclusive with that option.
+
+    The maximum length is `1024` characters. The minimum length is `0` characters. The value must match regular expression `/^(.*?)$/`.
+
+#### Example
+{: #secrets-manager-instance-management-hsm-destination-update-examples}
+
+Example request
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-destination-update --instance-id=<instance-id> --destination-id=<destination-id> --hsm-destination-patch='{"name":"prod-hsm-destination-renamed"}'
+```
+{: pre}
+
+### `ibmcloud secrets-manager-instance-management hsm-destination-delete`
+{: #secrets-manager-instance-management-cli-hsm-destination-delete-command}
+
+Delete the HSM destination and all of its sub-resources.
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-destination-delete --instance-id INSTANCE-ID --destination-id DESTINATION-ID [--region REGION] [-j, --jmes-query JMES-QUERY] [--output OUTPUT] [-q, --quiet]
+```
+
+
+#### Command options
+{: #secrets-manager-instance-management-hsm-destination-delete-cli-options}
+
+`--instance-id` (string)
+:   Secrets Manager instance ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--destination-id` (string)
+:   Destination ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+#### Example
+{: #secrets-manager-instance-management-hsm-destination-delete-examples}
+
+Example request
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-destination-delete --instance-id=<instance-id> --destination-id=<destination-id>
+```
+{: pre}
+
+### `ibmcloud secrets-manager-instance-management hsm-destination-health-get`
+{: #secrets-manager-instance-management-cli-hsm-destination-health-get-command}
+
+Get the persisted health snapshot of the HSM destination.
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-destination-health-get --instance-id INSTANCE-ID --destination-id DESTINATION-ID [--region REGION] [-j, --jmes-query JMES-QUERY] [--output OUTPUT] [-q, --quiet]
+```
+
+
+#### Command options
+{: #secrets-manager-instance-management-hsm-destination-health-get-cli-options}
+
+`--instance-id` (string)
+:   Secrets Manager instance ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--destination-id` (string)
+:   Destination ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+#### Example
+{: #secrets-manager-instance-management-hsm-destination-health-get-examples}
+
+Example request
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-destination-health-get --instance-id=<instance-id> --destination-id=<destination-id>
+```
+{: pre}
+
+### `ibmcloud secrets-manager-instance-management trigger-hsm-destination-health`
+{: #secrets-manager-instance-management-cli-trigger-hsm-destination-health-command}
+
+Trigger an asynchronous health check of the HSM destination.
+
+```sh
+ibmcloud secrets-manager-instance-management trigger-hsm-destination-health --instance-id INSTANCE-ID --destination-id DESTINATION-ID [--region REGION] [-j, --jmes-query JMES-QUERY] [--output OUTPUT] [-q, --quiet]
+```
+
+
+#### Command options
+{: #secrets-manager-instance-management-trigger-hsm-destination-health-cli-options}
+
+`--instance-id` (string)
+:   Secrets Manager instance ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--destination-id` (string)
+:   Destination ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+#### Example
+{: #secrets-manager-instance-management-trigger-hsm-destination-health-examples}
+
+Example request
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-destination-health-check --instance-id=<instance-id> --destination-id=<destination-id>
+```
+{: pre}
+
+### `ibmcloud secrets-manager-instance-management hsm-destination-apply`
+{: #secrets-manager-instance-management-cli-hsm-destination-apply-command}
+
+Apply the staged HSM configuration of the destination.
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-destination-apply --instance-id INSTANCE-ID --destination-id DESTINATION-ID [--region REGION] [-j, --jmes-query JMES-QUERY] [--output OUTPUT] [-q, --quiet]
+```
+
+
+#### Command options
+{: #secrets-manager-instance-management-hsm-destination-apply-cli-options}
+
+`--instance-id` (string)
+:   Secrets Manager instance ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--destination-id` (string)
+:   Destination ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+#### Example
+{: #secrets-manager-instance-management-hsm-destination-apply-examples}
+
+Example request
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-destination-apply --instance-id=<instance-id> --destination-id=<destination-id>
+```
+{: pre}
+
+## Hsm Ha Groups
+{: #secrets-manager-instance-management-h-smha-groups-cli}
+
+Manage HSM HA Groups within an HSM Destination.
+
+### `ibmcloud secrets-manager-instance-management hsm-ha-groups`
+{: #secrets-manager-instance-management-cli-hsm-ha-groups-command}
+
+List the HSM HA Groups of the HSM destination.
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-ha-groups --instance-id INSTANCE-ID --destination-id DESTINATION-ID [--region REGION] [-j, --jmes-query JMES-QUERY] [--output OUTPUT] [-q, --quiet]
+```
+
+
+#### Command options
+{: #secrets-manager-instance-management-hsm-ha-groups-cli-options}
+
+`--instance-id` (string)
+:   Secrets Manager instance ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--destination-id` (string)
+:   Destination ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+#### Example
+{: #secrets-manager-instance-management-hsm-ha-groups-examples}
+
+Example request
+
+```sh
+ibmcloud secrets-manager-instance-management ha-groups --instance-id=<instance-id> --destination-id=<destination-id>
+```
+{: pre}
+
+### `ibmcloud secrets-manager-instance-management hsm-ha-group-create`
+{: #secrets-manager-instance-management-cli-hsm-ha-group-create-command}
+
+Create an HA group in the HSM destination.
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-ha-group-create --instance-id INSTANCE-ID --destination-id DESTINATION-ID --name NAME --group-label GROUP-LABEL --group-serial GROUP-SERIAL --member-serials MEMBER-SERIALS [--description DESCRIPTION] [--region REGION] [-j, --jmes-query JMES-QUERY] [--output OUTPUT] [-q, --quiet]
+```
+
+
+#### Command options
+{: #secrets-manager-instance-management-hsm-ha-group-create-cli-options}
+
+`--instance-id` (string)
+:   Secrets Manager instance ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--destination-id` (string)
+:   Destination ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--name` (string)
+:   Human-readable display name. Required. Required.
+
+    The maximum length is `128` characters. The minimum length is `2` characters. The value must match regular expression `/^[A-Za-z0-9_][A-Za-z0-9_]*(?:_*-*\.*[A-Za-z0-9]*)*[A-Za-z0-9]+$/`.
+
+`--group-label` (string)
+:   HA Group virtual token label. Immutable after creation. Required.
+
+    The maximum length is `128` characters. The minimum length is `1` character. The value must match regular expression `/^[ -~]+$/`.
+
+`--group-serial` (string)
+:   HA Group serial number. Immutable after creation. Required.
+
+    The maximum length is `64` characters. The minimum length is `1` character. The value must match regular expression `/^[0-9]+$/`.
+
+`--member-serials` ([]string)
+:   Ordered list of HSM node member serial numbers for this HA Group. At least one entry required. Max 100 unique members. Not linked to path resource IDs. Required.
+
+    The list items must match regular expression `/^[0-9]+$/`. The maximum length is `100` items. The minimum length is `1` item.
+
+`--description` (string)
+:   Optional description.
+
+    The maximum length is `1024` characters. The minimum length is `0` characters. The value must match regular expression `/^(.*?)$/`.
+
+#### Example
+{: #secrets-manager-instance-management-hsm-ha-group-create-examples}
+
+Example request
+
+```sh
+ibmcloud secrets-manager-instance-management ha-group-create --instance-id=<instance-id> --destination-id=<destination-id> --name=prod-ha-group --group-label=<group-label> --group-serial=<group-serial> --member-serials=<serial-1>,<serial-2>
+```
+{: pre}
+
+### `ibmcloud secrets-manager-instance-management hsm-ha-group`
+{: #secrets-manager-instance-management-cli-hsm-ha-group-command}
+
+Get an HA group of the HSM destination.
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-ha-group --instance-id INSTANCE-ID --destination-id DESTINATION-ID --ha-group-id HA-GROUP-ID [--region REGION] [-j, --jmes-query JMES-QUERY] [--output OUTPUT] [-q, --quiet]
+```
+
+
+#### Command options
+{: #secrets-manager-instance-management-hsm-ha-group-cli-options}
+
+`--instance-id` (string)
+:   Secrets Manager instance ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--destination-id` (string)
+:   Destination ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--ha-group-id` (string)
+:   The identifier of the HA Group to operate on. Matches the `id` field in the `HSMHAGroup` response schema. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+#### Example
+{: #secrets-manager-instance-management-hsm-ha-group-examples}
+
+Example request
+
+```sh
+ibmcloud secrets-manager-instance-management ha-group --instance-id=<instance-id> --destination-id=<destination-id> --ha-group-id=<ha-group-id>
+```
+{: pre}
+
+### `ibmcloud secrets-manager-instance-management hsm-ha-group-update`
+{: #secrets-manager-instance-management-cli-hsm-ha-group-update-command}
+
+Update an HA group of the HSM destination.
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-ha-group-update --instance-id INSTANCE-ID --destination-id DESTINATION-ID --ha-group-id HA-GROUP-ID (--hsmha-group-patch (HSMHA-GROUP-PATCH | @HSMHA-GROUP-PATCH-FILE) | --name NAME --description DESCRIPTION --member-serials MEMBER-SERIALS) [--region REGION] [-j, --jmes-query JMES-QUERY] [--output OUTPUT] [-q, --quiet]
+```
+
+
+#### Command options
+{: #secrets-manager-instance-management-hsm-ha-group-update-cli-options}
+
+`--instance-id` (string)
+:   Secrets Manager instance ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--destination-id` (string)
+:   Destination ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--ha-group-id` (string)
+:   The identifier of the HA Group to operate on. Matches the `id` field in the `HSMHAGroup` response schema. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--hsmha-group-patch` (generic map)
+:   JSON Merge-Patch content for update_instance_hsm_destination_ha_group. This JSON option can instead be provided by setting individual fields with other options. It is mutually exclusive with those options.
+
+    Provide a JSON string option or specify a JSON file to read from by providing a filepath option that begins with a `@`, for example, `--hsmha-group-patch=@path/to/file.json`.
+
+`--name` (string)
+:   Updated display name for the HA Group. This option provides a value for a sub-field of the JSON option 'hsmha-group-patch'. It is mutually exclusive with that option.
+
+    The maximum length is `128` characters. The minimum length is `2` characters. The value must match regular expression `/^[A-Za-z0-9_][A-Za-z0-9_]*(?:_*-*\.*[A-Za-z0-9]*)*[A-Za-z0-9]+$/`.
+
+`--description` (string)
+:   Updated description for the HA Group. Set to empty string to clear. This option provides a value for a sub-field of the JSON option 'hsmha-group-patch'. It is mutually exclusive with that option.
+
+    The maximum length is `1024` characters. The minimum length is `0` characters. The value must match regular expression `/^(.*?)$/`.
+
+`--member-serials` ([]string)
+:   Update the member serial list. At least one entry required if supplied. Max 100 unique serials. Stages HSM config file change. This option provides a value for a sub-field of the JSON option 'hsmha-group-patch'. It is mutually exclusive with that option.
+
+    The list items must match regular expression `/^[0-9]+$/`. The maximum length is `100` items. The minimum length is `1` item.
+
+#### Example
+{: #secrets-manager-instance-management-hsm-ha-group-update-examples}
+
+Example request
+
+```sh
+ibmcloud secrets-manager-instance-management ha-group-update --instance-id=<instance-id> --destination-id=<destination-id> --ha-group-id=<ha-group-id> --member-serials=<serial-1>,<serial-2>
+```
+{: pre}
+
+### `ibmcloud secrets-manager-instance-management hsm-ha-group-delete`
+{: #secrets-manager-instance-management-cli-hsm-ha-group-delete-command}
+
+Delete an HA group of the HSM destination.
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-ha-group-delete --instance-id INSTANCE-ID --destination-id DESTINATION-ID --ha-group-id HA-GROUP-ID [--region REGION] [-j, --jmes-query JMES-QUERY] [--output OUTPUT] [-q, --quiet]
+```
+
+
+#### Command options
+{: #secrets-manager-instance-management-hsm-ha-group-delete-cli-options}
+
+`--instance-id` (string)
+:   Secrets Manager instance ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--destination-id` (string)
+:   Destination ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--ha-group-id` (string)
+:   The identifier of the HA Group to operate on. Matches the `id` field in the `HSMHAGroup` response schema. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+#### Example
+{: #secrets-manager-instance-management-hsm-ha-group-delete-examples}
+
+Example request
+
+```sh
+ibmcloud secrets-manager-instance-management ha-group-delete --instance-id=<instance-id> --destination-id=<destination-id> --ha-group-id=<ha-group-id>
+```
+{: pre}
+
+## Paths
+{: #secrets-manager-instance-management-paths-cli}
+
+Manage paths (nodes) as a direct sub-resource of the destination.
+
+### `ibmcloud secrets-manager-instance-management hsm-paths`
+{: #secrets-manager-instance-management-cli-hsm-paths-command}
+
+List the paths of the HSM destination.
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-paths --instance-id INSTANCE-ID --destination-id DESTINATION-ID [--region REGION] [-j, --jmes-query JMES-QUERY] [--output OUTPUT] [-q, --quiet]
+```
+
+
+#### Command options
+{: #secrets-manager-instance-management-hsm-paths-cli-options}
+
+`--instance-id` (string)
+:   Secrets Manager instance ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--destination-id` (string)
+:   Destination ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+#### Example
+{: #secrets-manager-instance-management-hsm-paths-examples}
+
+Example request
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-paths --instance-id=<instance-id> --destination-id=<destination-id>
+```
+{: pre}
+
+### `ibmcloud secrets-manager-instance-management hsm-path-create`
+{: #secrets-manager-instance-management-cli-hsm-path-create-command}
+
+Create a path in the HSM destination.
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-path-create --instance-id INSTANCE-ID --destination-id DESTINATION-ID --name NAME --crn CRN [--description DESCRIPTION] [--region REGION] [-j, --jmes-query JMES-QUERY] [--output OUTPUT] [-q, --quiet]
+```
+
+
+#### Command options
+{: #secrets-manager-instance-management-hsm-path-create-cli-options}
+
+`--instance-id` (string)
+:   Secrets Manager instance ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--destination-id` (string)
+:   Destination ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--name` (string)
+:   Human-readable display name. Required. Required.
+
+    The maximum length is `128` characters. The minimum length is `2` characters. The value must match regular expression `/^[A-Za-z0-9_][A-Za-z0-9_]*(?:_*-*\.*[A-Za-z0-9]*)*[A-Za-z0-9]+$/`.
+
+`--crn` (string)
+:   CRN of the gateway through which the HSM is reached. Immutable after creation. Required.
+
+    The maximum length is `512` characters. The minimum length is `9` characters. The value must match regular expression `/^crn:v[0-9](:([A-Za-z0-9-._~!$&'()*+,;=@\/]|%[0-9A-Z]{2})*){8}$/`.
+
+`--description` (string)
+:   Optional description.
+
+    The maximum length is `1024` characters. The minimum length is `0` characters. The value must match regular expression `/^(.*?)$/`.
+
+#### Example
+{: #secrets-manager-instance-management-hsm-path-create-examples}
+
+Example request
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-path-create --instance-id=<instance-id> --destination-id=<destination-id> --name=hsm-node-1 --crn=<gateway-crn>
+```
+{: pre}
+
+### `ibmcloud secrets-manager-instance-management hsm-path`
+{: #secrets-manager-instance-management-cli-hsm-path-command}
+
+Get a path of the HSM destination.
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-path --instance-id INSTANCE-ID --destination-id DESTINATION-ID --path-id PATH-ID [--region REGION] [-j, --jmes-query JMES-QUERY] [--output OUTPUT] [-q, --quiet]
+```
+
+
+#### Command options
+{: #secrets-manager-instance-management-hsm-path-cli-options}
+
+`--instance-id` (string)
+:   Secrets Manager instance ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--destination-id` (string)
+:   Destination ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--path-id` (string)
+:   Path ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+#### Example
+{: #secrets-manager-instance-management-hsm-path-examples}
+
+Example request
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-path --instance-id=<instance-id> --destination-id=<destination-id> --path-id=<path-id>
+```
+{: pre}
+
+### `ibmcloud secrets-manager-instance-management hsm-path-update`
+{: #secrets-manager-instance-management-cli-hsm-path-update-command}
+
+Update a path of the HSM destination.
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-path-update --instance-id INSTANCE-ID --destination-id DESTINATION-ID --path-id PATH-ID (--path-patch (PATH-PATCH | @PATH-PATCH-FILE) | --name NAME --description DESCRIPTION) [--region REGION] [-j, --jmes-query JMES-QUERY] [--output OUTPUT] [-q, --quiet]
+```
+
+
+#### Command options
+{: #secrets-manager-instance-management-hsm-path-update-cli-options}
+
+`--instance-id` (string)
+:   Secrets Manager instance ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--destination-id` (string)
+:   Destination ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--path-id` (string)
+:   Path ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--path-patch` (generic map)
+:   JSON Merge-Patch content for update_instance_hsm_destination_path. This JSON option can instead be provided by setting individual fields with other options. It is mutually exclusive with those options.
+
+    Provide a JSON string option or specify a JSON file to read from by providing a filepath option that begins with a `@`, for example, `--path-patch=@path/to/file.json`.
+
+`--name` (string)
+:   Updated display name for the path. This option provides a value for a sub-field of the JSON option 'path-patch'. It is mutually exclusive with that option.
+
+    The maximum length is `128` characters. The minimum length is `2` characters. The value must match regular expression `/^[A-Za-z0-9_][A-Za-z0-9_]*(?:_*-*\.*[A-Za-z0-9]*)*[A-Za-z0-9]+$/`.
+
+`--description` (string)
+:   Updated description for the path. Set to empty string to clear. This option provides a value for a sub-field of the JSON option 'path-patch'. It is mutually exclusive with that option.
+
+    The maximum length is `1024` characters. The minimum length is `0` characters. The value must match regular expression `/^(.*?)$/`.
+
+#### Example
+{: #secrets-manager-instance-management-hsm-path-update-examples}
+
+Example request
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-path-update --instance-id=<instance-id> --destination-id=<destination-id> --path-id=<path-id> --path-patch='{"name":"hsm-node-1-renamed"}'
+```
+{: pre}
+
+### `ibmcloud secrets-manager-instance-management hsm-path-delete`
+{: #secrets-manager-instance-management-cli-hsm-path-delete-command}
+
+Delete a path of the HSM destination.
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-path-delete --instance-id INSTANCE-ID --destination-id DESTINATION-ID --path-id PATH-ID [--region REGION] [-j, --jmes-query JMES-QUERY] [--output OUTPUT] [-q, --quiet]
+```
+
+
+#### Command options
+{: #secrets-manager-instance-management-hsm-path-delete-cli-options}
+
+`--instance-id` (string)
+:   Secrets Manager instance ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--destination-id` (string)
+:   Destination ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--path-id` (string)
+:   Path ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+#### Example
+{: #secrets-manager-instance-management-hsm-path-delete-examples}
+
+Example request
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-path-delete --instance-id=<instance-id> --destination-id=<destination-id> --path-id=<path-id>
+```
+{: pre}
+
+### `ibmcloud secrets-manager-instance-management hsm-path-build`
+{: #secrets-manager-instance-management-cli-hsm-path-build-command}
+
+Build (provision) a path of the HSM destination.
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-path-build --instance-id INSTANCE-ID --destination-id DESTINATION-ID --path-id PATH-ID [--region REGION] [-j, --jmes-query JMES-QUERY] [--output OUTPUT] [-q, --quiet]
+```
+
+
+#### Command options
+{: #secrets-manager-instance-management-hsm-path-build-cli-options}
+
+`--instance-id` (string)
+:   Secrets Manager instance ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--destination-id` (string)
+:   Destination ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--path-id` (string)
+:   Path ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+#### Example
+{: #secrets-manager-instance-management-hsm-path-build-examples}
+
+Example request
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-path-build --instance-id=<instance-id> --destination-id=<destination-id> --path-id=<path-id>
+```
+{: pre}
+
+### `ibmcloud secrets-manager-instance-management hsm-path-health-check`
+{: #secrets-manager-instance-management-cli-hsm-path-health-check-command}
+
+Run a health check on a path of the HSM destination.
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-path-health-check --instance-id INSTANCE-ID --destination-id DESTINATION-ID --path-id PATH-ID [--region REGION] [-j, --jmes-query JMES-QUERY] [--output OUTPUT] [-q, --quiet]
+```
+
+
+#### Command options
+{: #secrets-manager-instance-management-hsm-path-health-check-cli-options}
+
+`--instance-id` (string)
+:   Secrets Manager instance ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--destination-id` (string)
+:   Destination ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--path-id` (string)
+:   Path ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+#### Example
+{: #secrets-manager-instance-management-hsm-path-health-check-examples}
+
+Example request
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-path-health-check --instance-id=<instance-id> --destination-id=<destination-id> --path-id=<path-id>
+```
+{: pre}
+
+### `ibmcloud secrets-manager-instance-management hsm-path-reset`
+{: #secrets-manager-instance-management-cli-hsm-path-reset-command}
+
+Reset a path of the HSM destination.
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-path-reset --instance-id INSTANCE-ID --destination-id DESTINATION-ID --path-id PATH-ID [--region REGION] [-j, --jmes-query JMES-QUERY] [--output OUTPUT] [-q, --quiet]
+```
+
+
+#### Command options
+{: #secrets-manager-instance-management-hsm-path-reset-cli-options}
+
+`--instance-id` (string)
+:   Secrets Manager instance ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--destination-id` (string)
+:   Destination ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--path-id` (string)
+:   Path ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+#### Example
+{: #secrets-manager-instance-management-hsm-path-reset-examples}
+
+Example request
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-path-reset --instance-id=<instance-id> --destination-id=<destination-id> --path-id=<path-id>
+```
+{: pre}
+
+## Server CAs
+{: #secrets-manager-instance-management-server-c-as-cli}
+
+Manage Server CA certificates for a path.
+
+### `ibmcloud secrets-manager-instance-management hsm-server-cas`
+{: #secrets-manager-instance-management-cli-hsm-server-cas-command}
+
+List the server CAs of a path.
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-server-cas --instance-id INSTANCE-ID --destination-id DESTINATION-ID --path-id PATH-ID [--region REGION] [-j, --jmes-query JMES-QUERY] [--output OUTPUT] [-q, --quiet]
+```
+
+
+#### Command options
+{: #secrets-manager-instance-management-hsm-server-cas-cli-options}
+
+`--instance-id` (string)
+:   Secrets Manager instance ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--destination-id` (string)
+:   Destination ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--path-id` (string)
+:   Path ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+#### Example
+{: #secrets-manager-instance-management-hsm-server-cas-examples}
+
+Example request
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-server-cas --instance-id=<instance-id> --destination-id=<destination-id> --path-id=<path-id>
+```
+{: pre}
+
+### `ibmcloud secrets-manager-instance-management hsm-server-ca-create`
+{: #secrets-manager-instance-management-cli-hsm-server-ca-create-command}
+
+Create a server CA for a path.
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-server-ca-create --instance-id INSTANCE-ID --destination-id DESTINATION-ID --path-id PATH-ID --name NAME --certificate CERTIFICATE [--description DESCRIPTION] [--region REGION] [-j, --jmes-query JMES-QUERY] [--output OUTPUT] [-q, --quiet]
+```
+
+
+#### Command options
+{: #secrets-manager-instance-management-hsm-server-ca-create-cli-options}
+
+`--instance-id` (string)
+:   Secrets Manager instance ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--destination-id` (string)
+:   Destination ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--path-id` (string)
+:   Path ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--name` (string)
+:   Human-readable display name. Required. Required.
+
+    The maximum length is `128` characters. The minimum length is `2` characters. The value must match regular expression `/^[A-Za-z0-9_][A-Za-z0-9_]*(?:_*-*\.*[A-Za-z0-9]*)*[A-Za-z0-9]+$/`.
+
+`--certificate` (string)
+:   PEM-encoded Server CA certificate. Immutable after creation. Required.
+
+    The maximum length is `65536` characters. The minimum length is `1` character. The value must match regular expression `/^-----BEGIN CERTIFICATE-----[\s\S]+-----END CERTIFICATE-----\s*$/`.
+
+`--description` (string)
+:   Optional description.
+
+    The maximum length is `1024` characters. The minimum length is `0` characters. The value must match regular expression `/^(.*?)$/`.
+
+#### Example
+{: #secrets-manager-instance-management-hsm-server-ca-create-examples}
+
+Example request
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-server-ca-create --instance-id=<instance-id> --destination-id=<destination-id> --path-id=<path-id> --name=HSM1_Server_CA --certificate=<pem>
+```
+{: pre}
+
+### `ibmcloud secrets-manager-instance-management hsm-server-ca`
+{: #secrets-manager-instance-management-cli-hsm-server-ca-command}
+
+Get a server CA of a path.
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-server-ca --instance-id INSTANCE-ID --destination-id DESTINATION-ID --path-id PATH-ID --server-ca-id SERVER-CA-ID [--region REGION] [-j, --jmes-query JMES-QUERY] [--output OUTPUT] [-q, --quiet]
+```
+
+
+#### Command options
+{: #secrets-manager-instance-management-hsm-server-ca-cli-options}
+
+`--instance-id` (string)
+:   Secrets Manager instance ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--destination-id` (string)
+:   Destination ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--path-id` (string)
+:   Path ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--server-ca-id` (string)
+:   The identifier of the Server CA to operate on. Matches the `id` field in the `ServerCa` response schema. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+#### Example
+{: #secrets-manager-instance-management-hsm-server-ca-examples}
+
+Example request
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-server-ca --instance-id=<instance-id> --destination-id=<destination-id> --path-id=<path-id> --server-ca-id=<server-ca-id>
+```
+{: pre}
+
+### `ibmcloud secrets-manager-instance-management hsm-server-ca-update`
+{: #secrets-manager-instance-management-cli-hsm-server-ca-update-command}
+
+Update a server CA of a path.
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-server-ca-update --instance-id INSTANCE-ID --destination-id DESTINATION-ID --path-id PATH-ID --server-ca-id SERVER-CA-ID (--server-ca-patch (SERVER-CA-PATCH | @SERVER-CA-PATCH-FILE) | --name NAME --description DESCRIPTION --status active) [--region REGION] [-j, --jmes-query JMES-QUERY] [--output OUTPUT] [-q, --quiet]
+```
+
+
+#### Command options
+{: #secrets-manager-instance-management-hsm-server-ca-update-cli-options}
+
+`--instance-id` (string)
+:   Secrets Manager instance ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--destination-id` (string)
+:   Destination ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--path-id` (string)
+:   Path ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--server-ca-id` (string)
+:   The identifier of the Server CA to operate on. Matches the `id` field in the `ServerCa` response schema. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--server-ca-patch` (generic map)
+:   JSON Merge-Patch content for update_instance_hsm_destination_path_server_ca. This JSON option can instead be provided by setting individual fields with other options. It is mutually exclusive with those options.
+
+    Provide a JSON string option or specify a JSON file to read from by providing a filepath option that begins with a `@`, for example, `--server-ca-patch=@path/to/file.json`.
+
+`--name` (string)
+:   Updated display name for the Server CA. This option provides a value for a sub-field of the JSON option 'server-ca-patch'. It is mutually exclusive with that option.
+
+    The maximum length is `128` characters. The minimum length is `2` characters. The value must match regular expression `/^[A-Za-z0-9_][A-Za-z0-9_]*(?:_*-*\.*[A-Za-z0-9]*)*[A-Za-z0-9]+$/`.
+
+`--description` (string)
+:   Updated description. Set to empty string to clear. This option provides a value for a sub-field of the JSON option 'server-ca-patch'. It is mutually exclusive with that option.
+
+    The maximum length is `1024` characters. The minimum length is `0` characters. The value must match regular expression `/^(.*?)$/`.
+
+`--status` (string)
+:   Set to 'active' to activate this certificate. Only 'active' is allowed. This option provides a value for a sub-field of the JSON option 'server-ca-patch'. It is mutually exclusive with that option.
+
+    Allowable values are: `active`.
+
+#### Example
+{: #secrets-manager-instance-management-hsm-server-ca-update-examples}
+
+Example request
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-server-ca-update --instance-id=<instance-id> --destination-id=<destination-id> --path-id=<path-id> --server-ca-id=<server-ca-id> --server-ca-patch='{"name":"HSM1_Server_CA_renamed"}'
+```
+{: pre}
+
+### `ibmcloud secrets-manager-instance-management hsm-server-ca-delete`
+{: #secrets-manager-instance-management-cli-hsm-server-ca-delete-command}
+
+Delete a server CA of a path.
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-server-ca-delete --instance-id INSTANCE-ID --destination-id DESTINATION-ID --path-id PATH-ID --server-ca-id SERVER-CA-ID [--region REGION] [-j, --jmes-query JMES-QUERY] [--output OUTPUT] [-q, --quiet]
+```
+
+
+#### Command options
+{: #secrets-manager-instance-management-hsm-server-ca-delete-cli-options}
+
+`--instance-id` (string)
+:   Secrets Manager instance ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--destination-id` (string)
+:   Destination ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--path-id` (string)
+:   Path ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--server-ca-id` (string)
+:   The identifier of the Server CA to operate on. Matches the `id` field in the `ServerCa` response schema. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+#### Example
+{: #secrets-manager-instance-management-hsm-server-ca-delete-examples}
+
+Example request
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-server-ca-delete --instance-id=<instance-id> --destination-id=<destination-id> --path-id=<path-id> --server-ca-id=<server-ca-id>
+```
+{: pre}
+
+## Client Certificates
+{: #secrets-manager-instance-management-client-certificates-cli}
+
+Manage client certificates for mTLS authentication to the HSM.
+
+### `ibmcloud secrets-manager-instance-management hsm-client-certificates`
+{: #secrets-manager-instance-management-cli-hsm-client-certificates-command}
+
+List the client certificates of the HSM destination.
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-client-certificates --instance-id INSTANCE-ID --destination-id DESTINATION-ID [--region REGION] [-j, --jmes-query JMES-QUERY] [--output OUTPUT] [-q, --quiet]
+```
+
+
+#### Command options
+{: #secrets-manager-instance-management-hsm-client-certificates-cli-options}
+
+`--instance-id` (string)
+:   Secrets Manager instance ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--destination-id` (string)
+:   Destination ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+#### Example
+{: #secrets-manager-instance-management-hsm-client-certificates-examples}
+
+Example request
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-client-certificates --instance-id=<instance-id> --destination-id=<destination-id>
+```
+{: pre}
+
+### `ibmcloud secrets-manager-instance-management hsm-client-certificate-create`
+{: #secrets-manager-instance-management-cli-hsm-client-certificate-create-command}
+
+Create a client certificate for the HSM destination.
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-client-certificate-create --instance-id INSTANCE-ID --destination-id DESTINATION-ID --name NAME [--description DESCRIPTION] [--region REGION] [-j, --jmes-query JMES-QUERY] [--output OUTPUT] [-q, --quiet]
+```
+
+
+#### Command options
+{: #secrets-manager-instance-management-hsm-client-certificate-create-cli-options}
+
+`--instance-id` (string)
+:   Secrets Manager instance ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--destination-id` (string)
+:   Destination ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--name` (string)
+:   Human-readable display name. Required. Required.
+
+    The maximum length is `128` characters. The minimum length is `2` characters. The value must match regular expression `/^[A-Za-z0-9_][A-Za-z0-9_]*(?:_*-*\.*[A-Za-z0-9]*)*[A-Za-z0-9]+$/`.
+
+`--description` (string)
+:   Optional description.
+
+    The maximum length is `1024` characters. The minimum length is `0` characters. The value must match regular expression `/^(.*?)$/`.
+
+#### Example
+{: #secrets-manager-instance-management-hsm-client-certificate-create-examples}
+
+Example request
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-client-certificate-create --instance-id=<instance-id> --destination-id=<destination-id> --name=hsm-client-cert-prod
+```
+{: pre}
+
+### `ibmcloud secrets-manager-instance-management hsm-client-certificate`
+{: #secrets-manager-instance-management-cli-hsm-client-certificate-command}
+
+Get a client certificate of the HSM destination.
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-client-certificate --instance-id INSTANCE-ID --destination-id DESTINATION-ID --cert-id CERT-ID [--region REGION] [-j, --jmes-query JMES-QUERY] [--output OUTPUT] [-q, --quiet]
+```
+
+
+#### Command options
+{: #secrets-manager-instance-management-hsm-client-certificate-cli-options}
+
+`--instance-id` (string)
+:   Secrets Manager instance ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--destination-id` (string)
+:   Destination ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--cert-id` (string)
+:   The identifier of the Client Certificate to operate on. Matches the `id` field in the `ClientCertificate` response schema. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+#### Example
+{: #secrets-manager-instance-management-hsm-client-certificate-examples}
+
+Example request
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-client-certificate --instance-id=<instance-id> --destination-id=<destination-id> --cert-id=<cert-id>
+```
+{: pre}
+
+### `ibmcloud secrets-manager-instance-management hsm-client-certificate-update`
+{: #secrets-manager-instance-management-cli-hsm-client-certificate-update-command}
+
+Update a client certificate of the HSM destination.
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-client-certificate-update --instance-id INSTANCE-ID --destination-id DESTINATION-ID --cert-id CERT-ID (--client-certificate-patch (CLIENT-CERTIFICATE-PATCH | @CLIENT-CERTIFICATE-PATCH-FILE) | --name NAME --description DESCRIPTION --status STATUS --signed-cert SIGNED-CERT) [--region REGION] [-j, --jmes-query JMES-QUERY] [--output OUTPUT] [-q, --quiet]
+```
+
+
+#### Command options
+{: #secrets-manager-instance-management-hsm-client-certificate-update-cli-options}
+
+`--instance-id` (string)
+:   Secrets Manager instance ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--destination-id` (string)
+:   Destination ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--cert-id` (string)
+:   The identifier of the Client Certificate to operate on. Matches the `id` field in the `ClientCertificate` response schema. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--client-certificate-patch` (generic map)
+:   JSON Merge-Patch content for update_instance_hsm_destination_client_certificate. This JSON option can instead be provided by setting individual fields with other options. It is mutually exclusive with those options.
+
+    Provide a JSON string option or specify a JSON file to read from by providing a filepath option that begins with a `@`, for example, `--client-certificate-patch=@path/to/file.json`.
+
+`--name` (string)
+:   Updated display name for the certificate. This option provides a value for a sub-field of the JSON option 'client-certificate-patch'. It is mutually exclusive with that option.
+
+    The maximum length is `128` characters. The minimum length is `2` characters. The value must match regular expression `/^[A-Za-z0-9_][A-Za-z0-9_]*(?:_*-*\.*[A-Za-z0-9]*)*[A-Za-z0-9]+$/`.
+
+`--description` (string)
+:   Updated description. Set to empty string to clear. This option provides a value for a sub-field of the JSON option 'client-certificate-patch'. It is mutually exclusive with that option.
+
+    The maximum length is `1024` characters. The minimum length is `0` characters. The value must match regular expression `/^(.*?)$/`.
+
+`--status` (string)
+:   Set to 'active' to activate this certificate. Only 'active' is allowed. This option provides a value for a sub-field of the JSON option 'client-certificate-patch'. It is mutually exclusive with that option.
+
+    Length must be `6` characters. The value must match regular expression `/^active$/`.
+
+`--signed-cert` (string)
+:   CA-signed certificate (PEM). Makes cert eligible for activation. This option provides a value for a sub-field of the JSON option 'client-certificate-patch'. It is mutually exclusive with that option.
+
+    The maximum length is `65536` characters. The minimum length is `1` character. The value must match regular expression `/^-----BEGIN CERTIFICATE-----[\s\S]+-----END CERTIFICATE-----\s*$/`.
+
+#### Example
+{: #secrets-manager-instance-management-hsm-client-certificate-update-examples}
+
+Example request
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-client-certificate-update --instance-id=<instance-id> --destination-id=<destination-id> --cert-id=<cert-id> --client-certificate-patch='{"name":"hsm-client-cert-renamed"}'
+```
+{: pre}
+
+### `ibmcloud secrets-manager-instance-management hsm-client-certificate-delete`
+{: #secrets-manager-instance-management-cli-hsm-client-certificate-delete-command}
+
+Delete a client certificate of the HSM destination.
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-client-certificate-delete --instance-id INSTANCE-ID --destination-id DESTINATION-ID --cert-id CERT-ID [--region REGION] [-j, --jmes-query JMES-QUERY] [--output OUTPUT] [-q, --quiet]
+```
+
+
+#### Command options
+{: #secrets-manager-instance-management-hsm-client-certificate-delete-cli-options}
+
+`--instance-id` (string)
+:   Secrets Manager instance ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--destination-id` (string)
+:   Destination ID. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+`--cert-id` (string)
+:   The identifier of the Client Certificate to operate on. Matches the `id` field in the `ClientCertificate` response schema. Required.
+
+    Length must be `36` characters. The value must match regular expression `/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/`.
+
+#### Example
+{: #secrets-manager-instance-management-hsm-client-certificate-delete-examples}
+
+Example request
+
+```sh
+ibmcloud secrets-manager-instance-management hsm-client-certificate-delete --instance-id=<instance-id> --destination-id=<destination-id> --cert-id=<cert-id>
 ```
 {: pre}
 
