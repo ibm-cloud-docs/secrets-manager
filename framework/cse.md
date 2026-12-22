@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-09-01"
+lastupdated: "2026-12-22"
 
 keywords: isolation for {{site.data.keyword.secrets-manager_short}}, service endpoints for {{site.data.keyword.secrets-manager_short}}, private network for {{site.data.keyword.secrets-manager_short}}, network isolation in {{site.data.keyword.secrets-manager_short}}, non-public routes for {{site.data.keyword.secrets-manager_short}}, private connection for {{site.data.keyword.secrets-manager_short}}
 
@@ -66,10 +66,6 @@ To ensure that you have enhanced control and security over your data when you us
 {: #prereq-service-endpoint}
 
 You must first enable virtual routing and forwarding in your account, and then you can enable the use of {{site.data.keyword.cloud_notm}} private service endpoints. For more information about setting up your account to support the private connectivity option, see [Enabling VRF and service endpoints](/docs/account?topic=account-vrf-service-endpoint).
-
-Keep in mind the following considerations:
-
-- You can select a service endpoint option for a {{site.data.keyword.secrets-manager_short}} instance only at its creation.
 
 ## Setting up private endpoints for {{site.data.keyword.secrets-manager_short}} in the UI
 {: #endpoint-setup-ui}
